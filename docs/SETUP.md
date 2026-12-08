@@ -487,16 +487,30 @@ about an hour, once a year, and nothing from last year is deleted.
 
 | Carries over automatically | Starts fresh with the new year |
 | --- | --- |
-| Everyone's name, email and sign-in, and who's an admin | Resource Teams, their leaders and Core Group pairings |
-| Staff, their profiles, reports, goals and assessments | Weekly reports, meeting counts and stats |
-| Settings (your words, features, questions, competencies) | Bible study attendance and visitor counts (from the first sync after the switch) |
-| Breaks you've already entered | Who counts as a Resource Team Leader or Core Group Leader |
-| **Returning Core Group Leaders' lists** of who they disciple and fight for, with those people's meeting logs, notes and competencies (if you leave the starter's box ticked) | |
+| Everyone's name, email and sign-in | Resource Teams, their leaders and Core Group pairings |
+| Admins (unless you choose otherwise) | Weekly reports, meeting counts and stats |
+| Staff profiles, reports, goals and assessments | Bible study attendance and visitor counts (from the first sync after the switch) |
+| Settings (your words, features, questions, competencies) | Who counts as a Resource Team Leader or Core Group Leader |
+| Breaks you've already entered | |
 | Last year's teams, reports and notes: kept in the database, just no longer shown | |
 
-Someone who led last year but isn't on this year's roster can still sign in, but (unless they're staff or an
-admin) sees nothing until you
-give them a role again. That's what you want for leaders who graduated or stepped down.
+**You choose, item by item,** what a returning Core Group Leader keeps from last year. Each is its own
+box on the starter page, all ticked to start with:
+
+| Box | What it keeps |
+| --- | --- |
+| Discipling list | The people they disciple |
+| Fighting-for list | The people they're praying for and pursuing |
+| Meeting log | Each discipled person's past meetings |
+| Notes | Prayer requests, praise reports and other notes |
+| Core Competencies | Topics already checked off with each person |
+
+The last three belong to a person on the discipling list, so they come only with it. Anything unticked
+starts empty this year and stays with last year; nothing is deleted.
+
+Someone who led last year but isn't on this year's roster can still sign in, but (unless they're staff or
+an admin) sees nothing until you give them a role again. That's what you want for leaders who graduated
+or stepped down.
 
 ### When to do it
 
@@ -511,37 +525,56 @@ switch, Trellis keeps showing last year.
 2. **Update Planning Center.** Make sure each Core Group for the new year has its new leaders marked as
    leaders, and archive groups that ended. Trellis files a group under a team by matching its leaders'
    names to that team's Core Group pairings, so the names need to agree.
-3. **Update your roster spreadsheet.** Start from last year's CSV (or the template): remove leaders who
-   aren't returning, add new ones, and change teams, `discipled_by` and `co_leader` to this year's. A
-   student who became a Core Group Leader just gets a `cgl` row: they're matched to their existing record
-   by name. Leave staff rows in only if something about them changed.
-4. **Make the SQL on the starter page** (`/setup/`). Give the **new** school year's name and dates (e.g.
-   `2027-2028`, July 1 to June 30), set **New profiles count from** to where conversion and retention
-   should start counting (usually the end of the last spring semester), and list the new year's breaks.
-   Leave **Returning Core Group Leaders keep their lists** ticked unless you want everyone to start with
-   empty lists.
+3. **Open the starter page** (`/setup/`) and choose **Starting a new school year**.
 
-   ![The starter page, set up for a new school year](img/ny-starter-year.png)
+   ![Choose "Starting a new school year"](img/ny2-mode.png)
 
-5. **Check, then run it.** Fix anything the starter flags, then **Copy SQL** and run it in Supabase's SQL
-   Editor. It creates the new year, **makes it the current one**, builds the new teams, and carries over
-   returning leaders' lists. Running it again after a fix is safe.
-6. **Look it over in Trellis.** Reload. The header now shows the new year. Open each team and check the
-   leaders and Core Group pairings (Edit on to fix anything). A returning leader's page shows their lists
-   carried over, with their meeting history.
+4. **Fill in the new school year** (e.g. `2027-2028`, July 1 to June 30). Set **New profiles count from**
+   to where conversion and retention should start counting (usually the end of the last spring
+   semester). Then tick what returning Core Group Leaders keep.
+
+   ![The new school year, and what returning leaders keep](img/ny2-year.png)
+
+5. **Start from this year's roster.** The page shows a query: press **Copy query**, run it in Supabase
+   (**SQL Editor → New query → Run**), and press **Export → Download CSV** above the results. You get this
+   year's whole roster (admins, staff, Resource Team Leaders and Core Group Leaders, with their teams,
+   disciplers and co-leaders) in the starter's format. The same query is in
+   `supabase/setup/export_roster.sql`.
+
+   ![Start from this year's roster](img/ny2-roster.png)
+
+6. **Make next year's changes in the spreadsheet** (Excel or Google Sheets):
+   - **Graduating or stepping down:** delete their rows.
+   - **Newly commissioned leaders:** add a `cgl` (or `rtl`) row with their team and who disciples them. A
+     student who's now a leader is matched to their existing record by name, so their history follows them.
+   - **New teams and moves:** change `team`, `discipled_by` and `co_leader`. A Core Group with three
+     leaders lists the other two in `co_leader`, separated by `;`.
+   - **Staff leaving:** delete their `staff` row. With **Staff not on this roster leave staff** ticked
+     (the default), they come off the Staff page; their reports and profile are kept.
+   - **New staff:** add a `staff` row with their email, `staff_status`, and who disciples them.
+   - **Admins:** add rows for new admins. To remove admins, delete their rows and tick **Admins not on
+     this roster stop being admins**.
+
+   Save it as CSV and choose it on the starter page, then list the new year's breaks.
+7. **Make the SQL, check it, run it.** Press **Make the SQL**, fix anything it flags, then **Copy SQL** and
+   run it in Supabase's SQL Editor. It creates the new year, **makes it the current one**, builds the
+   teams, updates staff, and carries over what you ticked. Running it again after a fix is safe.
+8. **Look it over in Trellis.** Reload. The header shows the new year. Open each team and check the
+   leaders and Core Group pairings (Edit on to fix anything). A returning leader's page shows what you
+   carried over.
 
    ![A returning Core Group Leader in the new year](img/ny-cgl.png)
 
-7. **Sync Planning Center.** Edit on → front page → **Planning Center → Sync now**. Each Core Group is filed
+9. **Sync Planning Center.** Edit on → front page → **Planning Center → Sync now**. Each Core Group is filed
    under its new team. Read the summary: any group listed as *unmatched* has leaders that don't match a
    pairing, so fix the pairing or the name, and sync again. New Core Group Leaders' emails come in from
    Planning Center with this sync, so they can sign in.
-8. **Tidy up staff, if needed.** Add new staff or change statuses through the roster (staff rows), and
-   take staff who left off the Staff page with the line in `supabase/setup/useful_queries.sql`.
-9. **Review Settings.** It's a good moment to update the report questions, the weekly goal, your Core
-   Competencies and their links.
-10. **Tell your leaders.** Same address and same sign-in; new leaders sign in with the email Planning
-    Center has for them. Point everyone to **Help**.
+10. **Review Settings, then tell your leaders.** It's a good moment to update the report questions, the
+    weekly goal, and your Core Competencies. Same address and same sign-in for everyone; new leaders sign
+    in with the email Planning Center has for them. Point everyone to **Help**.
+
+**Mid-year changes** (a leader steps down in January, a new staff member joins) don't need a new school
+year: change them on the team page with Edit on, or with `supabase/setup/useful_queries.sql`.
 
 **Changed your mind?** To go back to last year's view, run
 `update public.seasons set is_current = (name = '2026-2027');` with last year's name. Nothing is lost

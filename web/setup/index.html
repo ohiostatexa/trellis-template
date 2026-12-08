@@ -28,13 +28,32 @@
   .ok { color: var(--vine); font-weight: 600; }
   ul.msgs { margin: 8px 0 0; padding-left: 20px; }
   code { background: #ECE7D8; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .mode { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; font-weight: 400; margin: 0; }
+  .mode input { margin-top: 4px; accent-color: var(--vine); }
+  .mode:has(input:checked) { border-color: var(--vine); box-shadow: 0 0 0 1px var(--vine); }
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 6px 14px; margin: 8px 0 4px; }
+  .ck { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; margin: 4px 0; }
+  .ck input { margin-top: 4px; accent-color: var(--vine); }
+  .ck.off { opacity: .45; }
+  .ny[hidden], .first[hidden] { display: none; }
+  .steps { margin: 6px 0 0; padding-left: 20px; }
+  .steps li { margin: 4px 0; }
   .note { border-left: 4px solid var(--gold); padding: 6px 12px; background: #F8F1E0; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Trellis starter</h1>
-  <p class="sub">Turn your roster spreadsheet into one SQL script that fills an empty Trellis: the school year, your admins, Resource Teams, Resource Team Leaders, Core Group Leaders, staff and breaks. Everything happens in this browser tab; nothing is uploaded.</p>
+  <p class="sub">Turn your roster spreadsheet into one SQL script for Trellis: the school year, your admins, Resource Teams, Resource Team Leaders, Core Group Leaders, staff and breaks. Everything happens in this browser tab; nothing is uploaded.</p>
+
+  <section>
+    <h2>What are you doing?</h2>
+    <div class="modes">
+      <label class="mode"><input type="radio" name="mode" value="first" checked /><span><b>Setting up Trellis for the first time</b><small>An empty Trellis: this makes your first school year.</small></span></label>
+      <label class="mode"><input type="radio" name="mode" value="newyear" /><span><b>Starting a new school year</b><small>Graduates out, newly commissioned leaders in, staff changes, new teams. Last year stays in the database.</small></span></label>
+    </div>
+  </section>
 
   <section>
     <h2>1. The school year</h2>
@@ -44,13 +63,80 @@
       <div><label for="syEnd">Ends</label><input type="date" id="syEnd" /></div>
       <div><label for="syNew">New profiles count from <small>Optional: for conversion and retention rates (e.g. the end of last spring)</small></label><input type="date" id="syNew" /></div>
     </div>
-    <label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="carry" checked style="margin-top:4px" />
-      <span><b>Returning Core Group Leaders keep their lists</b><small>Starting a new school year? Each Core Group Leader who was one last year too keeps the people they disciple and fight for, with those people's meeting logs, notes and competencies. Untick to start every list empty. (Does nothing the first year.)</small></span></label>
+    <div class="ny" hidden>
+      <label style="margin-top:16px">What returning Core Group Leaders keep from last year
+        <small>For anyone who was a Core Group Leader last year and is one again. Unticked items start empty; they stay with last year, nothing is deleted.</small></label>
+      <div class="checks">
+        <label class="ck"><input type="checkbox" id="cDisc" checked /><span><b>Discipling list</b><small>The people they disciple</small></span></label>
+        <label class="ck"><input type="checkbox" id="cFight" checked /><span><b>Fighting-for list</b><small>The people they're praying for and pursuing</small></span></label>
+        <label class="ck dep"><input type="checkbox" id="cLog" checked /><span><b>Meeting log</b><small>Each person's past meetings</small></span></label>
+        <label class="ck dep"><input type="checkbox" id="cNotes" checked /><span><b>Notes</b><small>Prayer requests, praise reports and other notes</small></span></label>
+        <label class="ck dep"><input type="checkbox" id="cComp" checked /><span><b>Core Competencies</b><small>Topics already checked off with each person</small></span></label>
+      </div>
+      <small class="dep-note">Meeting log, notes and Core Competencies belong to a person on the discipling list, so they come only with it.</small>
+    </div>
   </section>
 
   <section>
     <h2>2. Your roster</h2>
-    <p>One row per person per role. <a class="btn alt" href="roster-template.csv" download>Download the template (CSV)</a></p>
+    <div class="ny" hidden>
+      <p><b>Start from this year's roster</b>, so you only make the changes:</p>
+      <ol class="steps">
+        <li>Copy this query, run it in Supabase (<b>SQL Editor → New query → Run</b>), then press <b>Export → Download CSV</b> above the results.</li>
+        <li>Open the CSV in Excel or Google Sheets and make next year's changes:
+          <ul>
+            <li><b>Graduating or stepping down:</b> delete their rows. (They keep their sign-in but have no role; their history stays.)</li>
+            <li><b>Newly commissioned leaders:</b> add a <code>cgl</code> or <code>rtl</code> row. A student who's now a leader is matched to their existing record by name.</li>
+            <li><b>New teams or moves:</b> change <code>team</code>, <code>discipled_by</code> and <code>co_leader</code>.</li>
+            <li><b>Staff:</b> delete rows for staff who are leaving, add rows for new staff, change <code>staff_status</code> or <code>discipled_by</code> as needed.</li>
+          </ul></li>
+        <li>Save as CSV and choose it below.</li>
+      </ol>
+      <textarea id="exportSql" rows="6" spellcheck="false" readonly>-- This school year&#x27;s roster, in the starter page&#x27;s spreadsheet format (role, full_name, email, team,
+-- discipled_by, co_leader, staff_status). Run it in the Supabase SQL editor, then use the results&#x27;
+-- &quot;Export → Download CSV&quot;. Edit that file for next year (graduates out, new leaders in, team changes,
+-- staff changes) and load it on the starter page (/setup/) under &quot;Starting a new school year&quot;.
+with cur as (select id from public.seasons where is_current),
+cgl as (
+  select c.full_name as name, c.email, t.name as team, l.full_name as discipled_by, t.pairings, t.position as tpos
+  from public.discipleships d
+  join public.teams t on t.id = d.team_id and t.season_id = (select id from cur)
+  join public.people c on c.id = d.disciple_id
+  join public.people l on l.id = d.leader_id
+  where d.kind = &#x27;resource&#x27; and d.removed_on is null
+),
+rows as (
+  select 1 as o, 0 as tpos, &#x27;admin&#x27; as role, p.full_name, p.email, &#x27;&#x27; as team, &#x27;&#x27; as discipled_by, &#x27;&#x27; as co_leader, &#x27;&#x27; as staff_status
+  from public.people p where p.is_admin
+  union all
+  select 2, 0, &#x27;staff&#x27;, p.full_name, p.email, &#x27;&#x27;, coalesce(h.full_name, &#x27;&#x27;), &#x27;&#x27;, s.status
+  from public.staff s join public.people p on p.id = s.person_id
+  left join public.staff_disciplers sd on sd.staff_id = s.person_id
+  left join public.people h on h.id = sd.discipler_id
+  where s.active
+  union all
+  select 3, t.position, &#x27;rtl&#x27;, p.full_name, p.email, t.name, &#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;
+  from public.team_leads tl
+  join public.teams t on t.id = tl.team_id and t.season_id = (select id from cur)
+  join public.people p on p.id = tl.person_id
+  union all
+  select 4, cgl.tpos, &#x27;cgl&#x27;, cgl.name, cgl.email, cgl.team, cgl.discipled_by,
+    coalesce((select string_agg(x, &#x27;; &#x27;) from jsonb_array_elements(cgl.pairings) pr, jsonb_array_elements_text(pr) x
+              where exists (select 1 from jsonb_array_elements_text(pr) y where lower(y) = lower(cgl.name))
+                and lower(x) &lt;&gt; lower(cgl.name)), &#x27;&#x27;), &#x27;&#x27;
+  from cgl
+)
+select role, full_name, coalesce(email, &#x27;&#x27;) as email, team, discipled_by, co_leader, staff_status
+from rows order by o, tpos, team, full_name;
+</textarea>
+      <button class="alt" id="copyExport" type="button">Copy query</button>
+      <div class="checks" style="margin-top:14px">
+        <label class="ck"><input type="checkbox" id="staffSync" checked /><span><b>Staff not on this roster leave staff</b><small>Their reports and profile are kept. Untick if your file leaves staff out on purpose.</small></span></label>
+        <label class="ck"><input type="checkbox" id="adminSync" /><span><b>Admins not on this roster stop being admins</b><small>Off by default. At least one admin row is always required.</small></span></label>
+      </div>
+      <p style="margin-top:14px"><b>The columns</b> (same as the first year):</p>
+    </div>
+    <p class="first">One row per person per role. <a class="btn alt" href="roster-template.csv" download>Download the template (CSV)</a></p>
     <table>
       <thead><tr><th>Column</th><th>What goes in it</th></tr></thead>
       <tbody>
@@ -59,7 +145,7 @@
         <tr><td><code>email</code></td><td>The address they sign in with. Required for admins, RTLs and staff; optional for CGLs (the nightly Planning Center sync fills theirs in).</td></tr>
         <tr><td><code>team</code></td><td>For rtl and cgl rows: the Resource Team, e.g. <i>Casey's Resource Team</i>.</td></tr>
         <tr><td><code>discipled_by</code></td><td>For cgl rows: the Resource Team Leader who disciples them (must be an rtl on the same team). For staff rows: the staff member who disciples them, if any.</td></tr>
-        <tr><td><code>co_leader</code></td><td>For cgl rows: the other leader of their Core Group, if they co-lead one.</td></tr>
+        <tr><td><code>co_leader</code></td><td>For cgl rows: who else leads their Core Group, if anyone. Several co-leaders: separate them with <code>;</code></td></tr>
         <tr><td><code>staff_status</code></td><td>For staff rows: e.g. Career, Associate, Intern.</td></tr>
       </tbody>
     </table>
@@ -81,7 +167,7 @@
     <h2>4. Check, then run it</h2>
     <div id="summary"></div>
     <ul class="msgs" id="msgs"></ul>
-    <div class="note">In Supabase, open <b>SQL Editor → New query</b>, paste this, and press <b>Run</b>. It is safe to run again: people, teams and pairings already there are kept, not doubled.</div>
+    <div class="note">In Supabase, open <b>SQL Editor → New query</b>, paste this, and press <b>Run</b>. It is safe to run again: people, teams and pairings already there are kept, not doubled. For a new school year, <b>run a backup first</b> (GitHub → Actions → Database backup): this makes the new year the current one.</div>
     <textarea id="sql" rows="18" spellcheck="false" readonly></textarea>
     <button id="copy">Copy SQL</button><button class="alt" id="dl">Download .sql</button>
   </section>
@@ -110,6 +196,25 @@
   function slug(n) { return String(n || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "team"; }
   function li(cls, html) { var x = document.createElement("li"); x.className = cls; x.innerHTML = html; $("msgs").appendChild(x); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function mode() { return document.querySelector('input[name=mode]:checked').value; }
+  function syncMode() {
+    var ny = mode() === "newyear";
+    document.querySelectorAll(".ny").forEach(function (el) { el.hidden = !ny; });
+    document.querySelectorAll(".first").forEach(function (el) { el.hidden = ny; });
+  }
+  document.querySelectorAll("input[name=mode]").forEach(function (r) { r.addEventListener("change", syncMode); });
+  function syncDeps() {
+    var on = $("cDisc").checked;
+    document.querySelectorAll(".ck.dep").forEach(function (el) { el.classList.toggle("off", !on); el.querySelector("input").disabled = !on; });
+  }
+  $("cDisc").addEventListener("change", syncDeps);
+  $("copyExport").addEventListener("click", function () {
+    var t = $("exportSql"); t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function () {}, function () { document.execCommand("copy"); });
+    $("copyExport").textContent = "Copied"; setTimeout(function () { $("copyExport").textContent = "Copy query"; }, 1600);
+  });
+  syncMode(); syncDeps();
 
   $("csvFile").addEventListener("change", function () {
     var f = this.files && this.files[0]; if (!f) return;
@@ -145,7 +250,7 @@
       if (role === "cgl") {
         var by = col(r, "discipled_by");
         if (!by) { w(line + ": cgl rows need discipled_by (their Resource Team Leader)."); return; }
-        cgls.push({ team: key(team), who: key(name), by: key(by), byName: by, co: key(col(r, "co_leader")), line: line });
+        cgls.push({ team: key(team), who: key(name), by: key(by), byName: by, co: col(r, "co_leader").split(/[;,]/).map(key).filter(Boolean), line: line });
         if (!people[key(by)]) people[key(by)] = { name: by.replace(/\s+/g, " "), email: "" };
       }
       if (role === "staff") staff.push({ who: key(name), status: col(r, "staff_status") || "Career", by: key(col(r, "discipled_by")), byName: col(r, "discipled_by") });
@@ -189,14 +294,21 @@
     function pid(k) { return "(select id from public.people where lower(full_name) = " + sq(k) + " order by created_at limit 1)"; }
     var season = "(select id from public.seasons where name = " + sq(sy.name) + ")";
     teamOrder.forEach(function (tk, i) {
-      var t = teams[tk], done = {}, pairs = [];
+      var t = teams[tk], done = {}, pairs = [], onTeam = {};
+      t.cgls.forEach(function (c) { onTeam[c.who] = c; });
       t.cgls.forEach(function (c) {
         if (done[c.who]) return;
-        var mate = c.co && t.cgls.filter(function (x) { return x.who === c.co; })[0];
-        if (mate && !done[mate.who]) { pairs.push([people[c.who].name, people[mate.who].name]); done[mate.who] = 1; }
-        else pairs.push([people[c.who].name]);
-        done[c.who] = 1;
+        // everyone linked to this leader through co_leader, on this team
+        var group = [], stack = [c.who];
+        while (stack.length) {
+          var k = stack.pop(); if (done[k] || !onTeam[k]) continue;
+          done[k] = 1; group.push(people[k].name);
+          onTeam[k].co.forEach(function (x) { if (!done[x]) stack.push(x); });
+          t.cgls.forEach(function (o) { if (!done[o.who] && o.co.indexOf(k) >= 0) stack.push(o.who); });
+        }
+        pairs.push(group);
       });
+      t.cgls.forEach(function (c) { c.co.forEach(function (x) { if (!onTeam[x]) w(c.line + ": co_leader " + esc(x) + " isn't a cgl on " + esc(t.name) + "."); }); });
       var tid = "(select id from public.teams where season_id = " + season + " and slug = " + sq(slug(t.name)) + ")";
       S.push("-- " + t.name);
       S.push("insert into public.teams (season_id, slug, name, color_key, pairings, position) values (" + season + ", " + sq(slug(t.name)) + ", " + sq(t.name) + ", " + sq(COLORS[i % COLORS.length]) + ", " + sq(JSON.stringify(pairs)) + "::jsonb, " + i + ")");
@@ -220,6 +332,18 @@
       });
       S.push("");
     }
+    var ny = mode() === "newyear";
+    if (ny && $("staffSync").checked) {
+      if (!staff.length) w("No staff rows, so nobody is taken off staff. Untick “Staff not on this roster leave staff” if that's intended, or add your staff.");
+      else {
+        S.push("-- staff not on this roster leave staff (their history is kept)");
+        S.push("update public.staff set active = false where active and person_id not in (select id from public.people where lower(full_name) in (" + staff.map(function (x) { return sq(x.who); }).join(", ") + "));", "");
+      }
+    }
+    if (ny && $("adminSync").checked && admins.length) {
+      S.push("-- admins not on this roster stop being admins");
+      S.push("update public.people set is_admin = false where is_admin and lower(full_name) not in (" + admins.map(sq).join(", ") + ");", "");
+    }
     if (breaks.length) {
       S.push("-- breaks");
       breaks.forEach(function (b) {
@@ -227,9 +351,13 @@
       });
       S.push("");
     }
-    if ($("carry").checked) {
-      S.push("-- returning Core Group Leaders keep their lists from the previous school year (people they disciple, with",
-        "-- their profiles, and people they fight for). Last year's reports stay with last year.",
+    var carry = { core: ny && $("cDisc").checked, fight: ny && $("cFight").checked };
+    carry.log = carry.core && $("cLog").checked; carry.notes = carry.core && $("cNotes").checked; carry.comp = carry.core && $("cComp").checked;
+    if (carry.core || carry.fight) {
+      var kinds = [carry.core ? "'core'" : null, carry.fight ? "'fighting_for'" : null].filter(Boolean).join(", ");
+      var what = [carry.core && "discipling list", carry.fight && "fighting-for list", carry.log && "meeting log", carry.notes && "notes", carry.comp && "Core Competencies"].filter(Boolean).join(", ");
+      S.push("-- returning Core Group Leaders keep from the previous school year: " + what + ".",
+        "-- Last year's reports stay with last year.",
         "do $carry$",
         "declare o record; nid uuid; prev uuid; cur uuid := " + season + ";",
         "begin",
@@ -241,25 +369,26 @@
         "    join public.teams ot on ot.id = d.team_id and ot.season_id = prev",
         "    join public.discipleships nr on nr.kind = 'resource' and nr.disciple_id = d.leader_id",
         "    join public.teams nt on nt.id = nr.team_id and nt.season_id = cur",
-        "    where d.kind in ('core', 'fighting_for') and d.removed_on is null",
+        "    where d.kind in (" + kinds + ") and d.removed_on is null",
         "  loop",
         "    insert into public.discipleships (team_id, kind, leader_id, disciple_id, added_on, position)",
         "    values (o.new_team, o.kind, o.leader_id, o.disciple_id, o.added_on, o.position)",
-        "    on conflict do nothing returning id into nid;",
-        "    if nid is not null and o.kind = 'core' then",
-        "      update public.disciple_meetings set discipleship_id = nid where discipleship_id = o.id;",
-        "      update public.disciple_competencies set discipleship_id = nid where discipleship_id = o.id;",
-        "      update public.disciple_notes set discipleship_id = nid where discipleship_id = o.id;",
-        "    end if;",
-        "  end loop;",
-        "end $carry$;", "");
+        "    on conflict do nothing returning id into nid;");
+      if (carry.log || carry.notes || carry.comp) {
+        S.push("    if nid is not null and o.kind = 'core' then");
+        if (carry.log) S.push("      update public.disciple_meetings set discipleship_id = nid where discipleship_id = o.id;");
+        if (carry.notes) S.push("      update public.disciple_notes set discipleship_id = nid where discipleship_id = o.id;");
+        if (carry.comp) S.push("      update public.disciple_competencies set discipleship_id = nid where discipleship_id = o.id;");
+        S.push("    end if;");
+      }
+      S.push("  end loop;", "end $carry$;", "");
     }
     S.push("commit;", "");
     S.push("-- What's there now:");
     S.push("select (select count(*) from public.people) as people, (select count(*) from public.people where is_admin) as admins,");
     S.push("  (select count(*) from public.teams where season_id = " + season + ") as teams,");
     S.push("  (select count(*) from public.discipleships d join public.teams t on t.id = d.team_id where t.season_id = " + season + " and d.kind = 'resource') as core_group_leaders,");
-    S.push("  (select count(*) from public.staff) as staff;");
+    S.push("  (select count(*) from public.staff where active) as staff;");
     $("sql").value = S.join("\n");
     $("summary").innerHTML = '<p class="' + (warn ? "warn" : "ok") + '">' + Object.keys(people).length + " people, " + teamOrder.length + " teams, " +
       cgls.length + " Core Group Leaders, " + staff.length + " staff, " + breaks.length + " breaks" + (warn ? " — " + warn + " thing" + (warn === 1 ? "" : "s") + " to check:" : " — looks good.") + "</p>";
