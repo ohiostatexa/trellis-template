@@ -25,8 +25,9 @@ change their look often, so your screen won't match exactly. When in doubt, look
 10. [Backups](#10-backups)
 11. [Syncs: what runs on its own, and how to check it](#11-syncs-what-runs-on-its-own-and-how-to-check-it)
 12. [Customize it for your ministry](#12-customize-it-for-your-ministry)
-13. [Every year, and other things you'll want to know](#13-every-year-and-other-things-youll-want-to-know)
-14. [Troubleshooting](#14-troubleshooting)
+13. [Starting a new school year](#13-starting-a-new-school-year)
+14. [Other things you'll want to know](#14-other-things-youll-want-to-know)
+15. [Troubleshooting](#15-troubleshooting)
 
 ---
 
@@ -476,12 +477,79 @@ Everything below is in the app: admins press **Settings** (top right). It's cove
 
 ---
 
-## 13. Every year, and other things you'll want to know
+## 13. Starting a new school year
 
-**Each summer (new school year).** Leaders change every fall; last year's records stay. Run
-`supabase/setup/new_school_year.sql` (change the dates), then load the new roster through the starter
-page with the new school year's name: it makes the new teams. Trellis shows the current school year;
-last year's teams, reports and notes stay in the database.
+Leaders change every fall. Trellis handles this with **school years**: each year has its own Resource
+Teams and leader assignments, and Trellis shows whichever year is *current*. Starting a new one takes
+about an hour, once a year, and nothing from last year is deleted.
+
+### What carries over and what starts fresh
+
+| Carries over automatically | Starts fresh with the new year |
+| --- | --- |
+| Everyone's name, email and sign-in, and who's an admin | Resource Teams, their leaders and Core Group pairings |
+| Staff, their profiles, reports, goals and assessments | Weekly reports, meeting counts and stats |
+| Settings (your words, features, questions, competencies) | Bible study attendance and visitor counts (from the first sync after the switch) |
+| Breaks you've already entered | Who counts as a Resource Team Leader or Core Group Leader |
+| **Returning Core Group Leaders' lists** of who they disciple and fight for, with those people's meeting logs, notes and competencies (if you leave the starter's box ticked) | |
+| Last year's teams, reports and notes: kept in the database, just no longer shown | |
+
+Someone who led last year but isn't on this year's roster can still sign in, but (unless they're staff or an
+admin) sees nothing until you
+give them a role again. That's what you want for leaders who graduated or stepped down.
+
+### When to do it
+
+After last year's final reports are in (they disappear from view the moment you switch) and before your
+new leaders start meeting, usually **late summer, a week or two before fall leader training**. Until you
+switch, Trellis keeps showing last year.
+
+### Step by step
+
+1. **Back up first.** GitHub → **Actions → Database backup → Run workflow**, and wait for it to turn green
+   ([step 10](#10-backups)).
+2. **Update Planning Center.** Make sure each Core Group for the new year has its new leaders marked as
+   leaders, and archive groups that ended. Trellis files a group under a team by matching its leaders'
+   names to that team's Core Group pairings, so the names need to agree.
+3. **Update your roster spreadsheet.** Start from last year's CSV (or the template): remove leaders who
+   aren't returning, add new ones, and change teams, `discipled_by` and `co_leader` to this year's. A
+   student who became a Core Group Leader just gets a `cgl` row: they're matched to their existing record
+   by name. Leave staff rows in only if something about them changed.
+4. **Make the SQL on the starter page** (`/setup/`). Give the **new** school year's name and dates (e.g.
+   `2027-2028`, July 1 to June 30), set **New profiles count from** to where conversion and retention
+   should start counting (usually the end of the last spring semester), and list the new year's breaks.
+   Leave **Returning Core Group Leaders keep their lists** ticked unless you want everyone to start with
+   empty lists.
+
+   ![The starter page, set up for a new school year](img/ny-starter-year.png)
+
+5. **Check, then run it.** Fix anything the starter flags, then **Copy SQL** and run it in Supabase's SQL
+   Editor. It creates the new year, **makes it the current one**, builds the new teams, and carries over
+   returning leaders' lists. Running it again after a fix is safe.
+6. **Look it over in Trellis.** Reload. The header now shows the new year. Open each team and check the
+   leaders and Core Group pairings (Edit on to fix anything). A returning leader's page shows their lists
+   carried over, with their meeting history.
+
+   ![A returning Core Group Leader in the new year](img/ny-cgl.png)
+
+7. **Sync Planning Center.** Edit on → front page → **Planning Center → Sync now**. Each Core Group is filed
+   under its new team. Read the summary: any group listed as *unmatched* has leaders that don't match a
+   pairing, so fix the pairing or the name, and sync again. New Core Group Leaders' emails come in from
+   Planning Center with this sync, so they can sign in.
+8. **Tidy up staff, if needed.** Add new staff or change statuses through the roster (staff rows), and
+   take staff who left off the Staff page with the line in `supabase/setup/useful_queries.sql`.
+9. **Review Settings.** It's a good moment to update the report questions, the weekly goal, your Core
+   Competencies and their links.
+10. **Tell your leaders.** Same address and same sign-in; new leaders sign in with the email Planning
+    Center has for them. Point everyone to **Help**.
+
+**Changed your mind?** To go back to last year's view, run
+`update public.seasons set is_current = (name = '2026-2027');` with last year's name. Nothing is lost
+either way.
+
+---
+
+## 14. Other things you'll want to know
 
 **Breaks.** Add each year's breaks (in the starter, or `useful_queries.sql`). A week with 3+ weekdays in a
 break drops out of every chart and average, and its reports aren't due.
@@ -509,7 +577,7 @@ edits). Your `web/config.js`, `web/_headers` and saved Settings are yours and sh
 
 ---
 
-## 14. Troubleshooting
+## 15. Troubleshooting
 
 | What you see | What to do |
 | --- | --- |
@@ -526,3 +594,5 @@ edits). Your `web/config.js`, `web/_headers` and saved Settings are yours and sh
 | The site didn't change after a commit | Cloudflare → Deployments: look for a failed build. Reload the page (Trellis shows "Trellis has been updated" to open tabs). |
 | Backup workflow failed | Usually the connection string: use the *Session pooler* one, with the password filled in. |
 | Supabase project paused | Open it in Supabase and press **Restore**. |
+| New school year: a team shows no Bible study attendance | Run **Sync now**, then check the summary for *unmatched* groups and fix that team's pairings. |
+| New school year: a returning leader's lists are empty | They weren't a Core Group Leader in the previous year, or their name is spelled differently. Add the names on their page (Edit on). |

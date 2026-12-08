@@ -19,6 +19,12 @@ insert into public.staff (person_id, status) select id, 'Associate' from public.
 insert into public.staff_disciplers (discipler_id, staff_id)
 select h.id, d.id from public.people h, public.people d where h.full_name = 'Their Discipler' and d.full_name = 'New Person';
 
+-- Take someone off staff (they left; their history stays):
+update public.staff set active = false where person_id = (select id from public.people where full_name = 'First Last');
+
+-- Switch which school year Trellis shows:
+update public.seasons set is_current = (name = '2027-2028');
+
 -- A break (stats pause):
 insert into public.academic_breaks (name, starts_on, ends_on) values ('Spring Break', '2027-03-13', '2027-03-21');
 

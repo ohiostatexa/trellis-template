@@ -44,6 +44,8 @@
       <div><label for="syEnd">Ends</label><input type="date" id="syEnd" /></div>
       <div><label for="syNew">New profiles count from <small>Optional: for conversion and retention rates (e.g. the end of last spring)</small></label><input type="date" id="syNew" /></div>
     </div>
+    <label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="carry" checked style="margin-top:4px" />
+      <span><b>Returning Core Group Leaders keep their lists</b><small>Starting a new school year? Each Core Group Leader who was one last year too keeps the people they disciple and fight for, with those people's meeting logs, notes and competencies. Untick to start every list empty. (Does nothing the first year.)</small></span></label>
   </section>
 
   <section>
@@ -224,6 +226,33 @@
         S.push("insert into public.academic_breaks (name, starts_on, ends_on) select " + sq(b[0]) + ", " + sq(b[1]) + ", " + sq(b[2]) + " where not exists (select 1 from public.academic_breaks where starts_on = " + sq(b[1]) + " and ends_on = " + sq(b[2]) + ");");
       });
       S.push("");
+    }
+    if ($("carry").checked) {
+      S.push("-- returning Core Group Leaders keep their lists from the previous school year (people they disciple, with",
+        "-- their profiles, and people they fight for). Last year's reports stay with last year.",
+        "do $carry$",
+        "declare o record; nid uuid; prev uuid; cur uuid := " + season + ";",
+        "begin",
+        "  select id into prev from public.seasons where starts_on < (select starts_on from public.seasons where id = cur) order by starts_on desc limit 1;",
+        "  if prev is null then return; end if;",
+        "  for o in",
+        "    select d.id, d.kind, d.leader_id, d.disciple_id, d.added_on, d.position, nr.team_id as new_team",
+        "    from public.discipleships d",
+        "    join public.teams ot on ot.id = d.team_id and ot.season_id = prev",
+        "    join public.discipleships nr on nr.kind = 'resource' and nr.disciple_id = d.leader_id",
+        "    join public.teams nt on nt.id = nr.team_id and nt.season_id = cur",
+        "    where d.kind in ('core', 'fighting_for') and d.removed_on is null",
+        "  loop",
+        "    insert into public.discipleships (team_id, kind, leader_id, disciple_id, added_on, position)",
+        "    values (o.new_team, o.kind, o.leader_id, o.disciple_id, o.added_on, o.position)",
+        "    on conflict do nothing returning id into nid;",
+        "    if nid is not null and o.kind = 'core' then",
+        "      update public.disciple_meetings set discipleship_id = nid where discipleship_id = o.id;",
+        "      update public.disciple_competencies set discipleship_id = nid where discipleship_id = o.id;",
+        "      update public.disciple_notes set discipleship_id = nid where discipleship_id = o.id;",
+        "    end if;",
+        "  end loop;",
+        "end $carry$;", "");
     }
     S.push("commit;", "");
     S.push("-- What's there now:");
