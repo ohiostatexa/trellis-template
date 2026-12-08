@@ -177,6 +177,8 @@ from rows order by o, tpos, team, full_name;
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var COLORS = ["green", "navy", "gold", "purple", "rose", "teal"];
+  // Staff statuses the database accepts, or null for any (the template allows any non-empty status).
+  var STAFF_STATUSES = null;
   function parseCSV(text) {
     var rows = [], row = [], f = "", q = false;
     text = String(text || "").replace(/^﻿/, "");
@@ -253,6 +255,7 @@ from rows order by o, tpos, team, full_name;
         cgls.push({ team: key(team), who: key(name), by: key(by), byName: by, co: col(r, "co_leader").split(/[;,]/).map(key).filter(Boolean), line: line });
         if (!people[key(by)]) people[key(by)] = { name: by.replace(/\s+/g, " "), email: "" };
       }
+      if (role === "staff" && STAFF_STATUSES && col(r, "staff_status") && STAFF_STATUSES.indexOf(col(r, "staff_status")) < 0) { w(line + ": staff_status must be one of " + STAFF_STATUSES.join(", ") + "."); return; }
       if (role === "staff") staff.push({ who: key(name), status: col(r, "staff_status") || "Career", by: key(col(r, "discipled_by")), byName: col(r, "discipled_by") });
     });
     cgls.forEach(function (c) {
@@ -309,10 +312,14 @@ from rows order by o, tpos, team, full_name;
         pairs.push(group);
       });
       t.cgls.forEach(function (c) { c.co.forEach(function (x) { if (!onTeam[x]) w(c.line + ": co_leader " + esc(x) + " isn't a cgl on " + esc(t.name) + "."); }); });
-      var tid = "(select id from public.teams where season_id = " + season + " and slug = " + sq(slug(t.name)) + ")";
+      // A team keeps last year's id (its web address) and colour when its name hasn't changed.
+      var tid = "(select id from public.teams where season_id = " + season + " and lower(name) = " + sq(t.name.toLowerCase()) + " limit 1)";
       S.push("-- " + t.name);
-      S.push("insert into public.teams (season_id, slug, name, color_key, pairings, position) values (" + season + ", " + sq(slug(t.name)) + ", " + sq(t.name) + ", " + sq(COLORS[i % COLORS.length]) + ", " + sq(JSON.stringify(pairs)) + "::jsonb, " + i + ")");
-      S.push("  on conflict (season_id, slug) do update set name = excluded.name, pairings = excluded.pairings;");
+      S.push("insert into public.teams (season_id, slug, name, color_key, pairings, position)");
+      S.push("select " + season + ", coalesce(p.slug, " + sq(slug(t.name)) + "), " + sq(t.name) + ", coalesce(p.color_key, " + sq(COLORS[i % COLORS.length]) + "), " + sq(JSON.stringify(pairs)) + "::jsonb, " + i);
+      S.push("from (select 1) x left join lateral (select t2.slug, t2.color_key from public.teams t2 join public.seasons s2 on s2.id = t2.season_id",
+        "  where lower(t2.name) = " + sq(t.name.toLowerCase()) + " and t2.season_id <> " + season + " order by s2.starts_on desc limit 1) p on true");
+      S.push("on conflict (season_id, slug) do update set name = excluded.name, pairings = excluded.pairings;");
       Object.keys(t.rtls).forEach(function (rk, j) {
         S.push("insert into public.team_leads (team_id, person_id, position) values (" + tid + ", " + pid(rk) + ", " + j + ") on conflict do nothing;");
       });
