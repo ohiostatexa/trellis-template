@@ -18,10 +18,12 @@ permissions:
 
 jobs:
   deploy:
+    # Skip in the shared template itself (it has no database); runs in every copy made from it.
+    if: github.repository != 'ohiostatexa/trellis-template'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check secrets
         env:
           TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

@@ -25,6 +25,8 @@ concurrency:
 
 jobs:
   backup:
+    # Skip in the shared template itself (it has no database); runs in every copy made from it.
+    if: github.repository != 'ohiostatexa/trellis-template'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
