@@ -252,7 +252,8 @@ from rows order by o, tpos, team, full_name;
       if (role === "cgl") {
         var by = col(r, "discipled_by");
         if (!by) { w(line + ": cgl rows need discipled_by (their Resource Team Leader)."); return; }
-        cgls.push({ team: key(team), who: key(name), by: key(by), byName: by, co: col(r, "co_leader").split(/[;,]/).map(key).filter(Boolean), line: line });
+        var coRaw = col(r, "co_leader").split(/[;,]/).map(function (x) { return x.trim().replace(/\s+/g, " "); }).filter(Boolean);
+        cgls.push({ team: key(team), who: key(name), by: key(by), byName: by, co: coRaw.map(key), coRaw: coRaw, line: line });
         if (!people[key(by)]) people[key(by)] = { name: by.replace(/\s+/g, " "), email: "" };
       }
       if (role === "staff" && STAFF_STATUSES && col(r, "staff_status") && STAFF_STATUSES.indexOf(col(r, "staff_status")) < 0) { w(line + ": staff_status must be one of " + STAFF_STATUSES.join(", ") + "."); return; }
@@ -306,12 +307,15 @@ from rows order by o, tpos, team, full_name;
         while (stack.length) {
           var k = stack.pop(); if (done[k] || !onTeam[k]) continue;
           done[k] = 1; group.push(people[k].name);
-          onTeam[k].co.forEach(function (x) { if (!done[x]) stack.push(x); });
+          onTeam[k].co.forEach(function (x, ci) {
+            if (onTeam[x]) { if (!done[x]) stack.push(x); }
+            else if (!done[x]) { done[x] = 1; group.push(onTeam[k].coRaw[ci]); }   // co-leads from another team
+          });
           t.cgls.forEach(function (o) { if (!done[o.who] && o.co.indexOf(k) >= 0) stack.push(o.who); });
         }
         pairs.push(group);
       });
-      t.cgls.forEach(function (c) { c.co.forEach(function (x) { if (!onTeam[x]) w(c.line + ": co_leader " + esc(x) + " isn't a cgl on " + esc(t.name) + "."); }); });
+      t.cgls.forEach(function (c) { c.co.forEach(function (x, ci) { if (!onTeam[x]) li("", c.line + ": co-leads with " + esc(c.coRaw[ci]) + ", who isn't a cgl on " + esc(t.name) + ". They're kept in the pairing (a group co-led across teams); check the spelling if that's not intended."); }); });
       // A team keeps last year's id (its web address) and colour when its name hasn't changed.
       var tid = "(select id from public.teams where season_id = " + season + " and lower(name) = " + sq(t.name.toLowerCase()) + " limit 1)";
       S.push("-- " + t.name);
