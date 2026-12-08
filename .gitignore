@@ -1,0 +1,4 @@
+# Exports and generated imports hold private pastoral notes. Never commit them.
+private/
+*.export.json
+.DS_Store

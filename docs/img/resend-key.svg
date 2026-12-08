@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Resend: an API key for Supabase">
+<rect width="960" height="560" rx="14" fill="#F2EFE6"/>
+<rect x="20" y="16" width="920" height="496" rx="10" fill="#FFFFFF" stroke="#D9D2BE"/>
+<rect x="20" y="16" width="920" height="38" rx="10" fill="#ECE7D8"/><rect x="20" y="44" width="920" height="10" fill="#ECE7D8"/>
+<circle cx="42" cy="35" r="5.5" fill="#E0C9C0"/>
+<circle cx="60" cy="35" r="5.5" fill="#E6DAB8"/>
+<circle cx="78" cy="35" r="5.5" fill="#C9D6C3"/>
+<rect x="110" y="24" width="700" height="22" rx="11" fill="#FFFFFF" stroke="#D9D2BE"/>
+<text x="124" y="40" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6B6F62" font-weight="400" text-anchor="start">resend.com/api-keys</text>
+<rect x="20" y="54" width="200" height="458" fill="#FAF8F2"/><line x1="220" y1="54" x2="220" y2="512" stroke="#D9D2BE"/>
+<text x="42" y="84" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#23291F" font-weight="400" text-anchor="start">Emails</text>
+<text x="42" y="114" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#23291F" font-weight="400" text-anchor="start">Domains</text>
+<rect x="30" y="127" width="180" height="26" rx="6" fill="#E3E9DE"/>
+<text x="42" y="144" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#3C5B3E" font-weight="600" text-anchor="start">API Keys</text>
+<text x="42" y="174" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#23291F" font-weight="400" text-anchor="start">Settings</text>
+<text x="244" y="96" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#23291F" font-weight="700" text-anchor="start">API Keys</text>
+<rect x="244" y="122" width="153.2" height="34" rx="8" fill="#3C5B3E" stroke="#3C5B3E"/>
+<text x="320.6" y="144" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">+ Create API key</text>
+<text x="244" y="176" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6B6F62" font-weight="600" text-anchor="start">Name</text>
+<rect x="244" y="183" width="520" height="32" rx="7" fill="#fff" stroke="#D9D2BE"/>
+<text x="256" y="204" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#23291F" font-weight="400" text-anchor="start">Trellis sign-in emails</text>
+<text x="244" y="234" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6B6F62" font-weight="600" text-anchor="start">Permission  /  Domain</text>
+<rect x="244" y="241" width="520" height="32" rx="7" fill="#fff" stroke="#D9D2BE"/>
+<text x="256" y="262" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#23291F" font-weight="400" text-anchor="start">Sending access   /   yourministry.org</text>
+<rect x="244" y="288" width="46.599999999999994" height="34" rx="8" fill="#3C5B3E" stroke="#3C5B3E"/>
+<text x="267.3" y="310" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">Add</text>
+<text x="244" y="342" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6B6F62" font-weight="600" text-anchor="start">Your key (shown once)</text>
+<rect x="244" y="349" width="520" height="32" rx="7" fill="#fff" stroke="#D9D2BE"/>
+<text x="256" y="370" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" fill="#23291F" font-weight="400" text-anchor="start">re_xxxxxxxxxxxxxxxxxxxxxxxx</text>
+<circle cx="210" cy="139" r="13" fill="#B9862F" stroke="#fff" stroke-width="2"/><text x="210" y="144" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="419.2" cy="139" r="13" fill="#B9862F" stroke="#fff" stroke-width="2"/><text x="419.2" y="144" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<circle cx="786" cy="199" r="13" fill="#B9862F" stroke="#fff" stroke-width="2"/><text x="786" y="204" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<circle cx="786" cy="257" r="13" fill="#B9862F" stroke="#fff" stroke-width="2"/><text x="786" y="262" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<circle cx="786" cy="365" r="13" fill="#B9862F" stroke="#fff" stroke-width="2"/><text x="786" y="370" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="480.0" y="540" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6B6F62" font-weight="400" text-anchor="middle">Illustration: the real screen looks different, but has these labels. Follow the numbers.</text>
+</svg>

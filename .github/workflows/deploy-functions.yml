@@ -1,0 +1,43 @@
+# Deploys the Edge Functions (supabase/functions/*) to your Supabase project whenever they change on
+# main, or by hand (Actions -> Deploy Edge Functions -> Run workflow).
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_ACCESS_TOKEN   a personal access token from supabase.com/dashboard/account/tokens
+#   SUPABASE_PROJECT_REF    your project's reference id (the part of its URL before .supabase.co)
+
+name: Deploy Edge Functions
+
+on:
+  push:
+    branches: [main]
+    paths: ["supabase/functions/**", "supabase/config.toml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        env:
+          TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$REF" ]; then
+            echo "::error::Set the SUPABASE_ACCESS_TOKEN and SUPABASE_PROJECT_REF repository secrets (see the top of this file)."
+            exit 1
+          fi
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Deploy
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          for fn in pco-sync pco-people; do
+            supabase functions deploy "$fn" --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}" --no-verify-jwt
+          done

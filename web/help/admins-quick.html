@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}</style>
+<title>Trellis Quick Guide for Admins</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: a single sheet of short cards in a three-column grid (one column on phones); the most-used task gets the wide card. Colors follow Trellis itself. */
+  :root {
+    --bg: #F2EFE6; --card: #FBFAF5; --ink: #23291F; --soft: #55594C; --line: #D9D2BE;
+    --vine: #3C5B3E; --vine-tint: #E3E9DE; --gold: #B9862F; --gold-tint: #F3E6C9; --alert: #9C4433;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #1B1F18; --card: #242920; --ink: #EDE9DC; --soft: #A7AC98; --line: #3A4033;
+    --vine: #7FA579; --vine-tint: #263424; --gold: #D9AC5C; --gold-tint: #332A17; --alert: #D98D7C; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #1B1F18; --card: #242920; --ink: #EDE9DC; --soft: #A7AC98; --line: #3A4033;
+    --vine: #7FA579; --vine-tint: #263424; --gold: #D9AC5C; --gold-tint: #332A17; --alert: #D98D7C; color-scheme: dark; }
+
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 14.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .sheet { max-width: 1040px; margin: 0 auto; padding-block: 24px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 16px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px; }
+  .title { display: flex; align-items: center; gap: 12px; }
+  .title svg { width: 34px; height: 34px; flex-shrink: 0; }
+  h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  h1 { font-size: 28px; line-height: 1.1; }
+  .sub { color: var(--soft); font-size: 13.5px; margin-top: 2px; }
+  .url { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; color: var(--vine); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 14px; word-break: break-all; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .card.wide { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 8px 16px; align-items: start; }
+  .card.wide .body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  h2 { font-size: 17px; line-height: 1.25; }
+  .card p, .card ul, .card ol { margin: 0; }
+  .card ul, .card ol { padding-left: 1.2em; display: flex; flex-direction: column; gap: 3px; }
+  .card img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .btn { display: inline-block; font-size: 13px; font-weight: 500; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 0 7px; white-space: nowrap; }
+  .flag { color: var(--alert); font-weight: 600; white-space: nowrap; }
+  .key { background: var(--vine-tint); border-color: transparent; }
+  .heads { background: var(--gold-tint); border-color: transparent; }
+  .card a { color: var(--vine); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .card.wide { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+    .card.wide img { max-width: 300px; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; font-size: 14px; color: var(--vine); text-decoration: none; font-weight: 500; }
+  .back:hover, .back:focus-visible { text-decoration: underline; }
+</style>
+
+</head>
+<body>
+<div class="sheet">
+  <a class="back" href="./">← All Trellis guides</a>
+  <header>
+    <div class="title">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 38V6" stroke="var(--vine)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 12C20 12 12 10 10 4" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 20C20 20 28 18 30 12" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 28C20 28 12 26 10 20" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="10" cy="4" r="2.6" fill="var(--gold)"/><circle cx="30" cy="12" r="2.6" fill="var(--gold)"/>
+        <circle cx="10" cy="20" r="2.6" fill="var(--gold)"/><circle cx="20" cy="38" r="2.6" fill="var(--vine)"/>
+      </svg>
+      <div><h1>Trellis Quick Guide</h1><div class="sub">For Admins</div></div>
+    </div>
+    <span class="url">Your Trellis address</span>
+  </header>
+
+  <div class="grid">
+    <div class="card key">
+      <h2>Sign in</h2>
+      <ol>
+        <li>Type your email and tap <span class="btn">Email me a code</span>.</li>
+        <li>Type the 6-digit code from <b>Trellis</b>. It works for one hour.</li>
+      </ol>
+      <p>You land on the front page with every team.</p>
+    </div>
+    <div class="card wide">
+      <div class="body">
+        <h2>Where to do it</h2>
+        <ul>
+          <li><b>Add a team:</b> <span class="btn">Edit</span> → front page → Add resource team</li>
+          <li><b>Remove a team:</b> open it with Edit on → Remove team</li>
+          <li><b>Who met with whom, Bible study attendance, conversion and retention:</b> tap a number on the front page</li>
+          <li><b>Who needs attention:</b> <span class="btn">Dashboard</span></li>
+          <li><b>Report a milestone:</b> Dashboard → <span class="btn">+ Report a milestone</span></li>
+          <li><b>Staff reports and profiles:</b> <span class="btn">Staff</span></li>
+          <li><b>Planning Center sync, Form imports:</b> Edit → front page</li>
+        </ul>
+      </div>
+      <img src="img/a-front.png" alt="The admin front page." width="780" height="1688" loading="lazy">
+    </div>
+    <div class="card">
+      <h2>Edit</h2>
+      <p><span class="btn">Edit</span> unlocks changes everywhere, including milestones and Core Member profiles. Tap <span class="btn">Done editing</span> when finished.</p>
+    </div>
+    <div class="card heads">
+      <h2>Milestones &amp; Planning Center</h2>
+      <p>Pick the person from Planning Center so their profile there is updated too. Removing a record undoes it.</p>
+    </div>
+    <div class="card">
+      <h2>Syncs</h2>
+    </div>
+    <div class="card">
+      <h2>Form imports</h2>
+    </div>
+    <div class="card">
+      <h2>In Supabase</h2>
+      <p>Sign-in access, disciplers and Planning Center links are set in the SQL editor. The full guide has the commands.</p>
+    </div>
+    <div class="card">
+      <h2>Backups</h2>
+      <p>Run every night. Before a big import, run <b>Database backup</b> in GitHub Actions.</p>
+    </div>
+    <div class="card">
+      <h2>More</h2>
+      <p>Inside a team you work like a Resource Team Leader.</p>
+      <p><a href="admins.html">Full guide with screenshots →</a></p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

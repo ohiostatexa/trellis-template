@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="How Trellis fits together">
+<rect width="960" height="520" rx="14" fill="#F2EFE6"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6B6F62"/></marker></defs>
+<g font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#23291F">How Trellis fits together</text>
+<!-- people -->
+<rect x="40" y="200" width="170" height="110" rx="12" fill="#fff" stroke="#D9D2BE"/>
+<text x="125" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="#23291F">Your leaders</text>
+<text x="125" y="258" text-anchor="middle" font-size="12.5" fill="#6B6F62">phone or laptop browser</text>
+<text x="125" y="278" text-anchor="middle" font-size="12.5" fill="#6B6F62">trellis.yourministry.org</text>
+<!-- GitHub -->
+<rect x="300" y="70" width="200" height="110" rx="12" fill="#fff" stroke="#D9D2BE"/>
+<text x="400" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#23291F">GitHub</text>
+<text x="400" y="126" text-anchor="middle" font-size="12.5" fill="#6B6F62">the code (your copy)</text>
+<text x="400" y="146" text-anchor="middle" font-size="12.5" fill="#6B6F62">nightly encrypted backups</text>
+<text x="400" y="166" text-anchor="middle" font-size="12.5" fill="#6B6F62">deploys Edge Functions</text>
+<!-- Cloudflare -->
+<rect x="300" y="215" width="200" height="80" rx="12" fill="#fff" stroke="#D9D2BE"/>
+<text x="400" y="249" text-anchor="middle" font-size="15" font-weight="700" fill="#23291F">Cloudflare Pages</text>
+<text x="400" y="271" text-anchor="middle" font-size="12.5" fill="#6B6F62">serves the web/ folder</text>
+<!-- DNS -->
+<rect x="300" y="340" width="200" height="80" rx="12" fill="#fff" stroke="#D9D2BE"/>
+<text x="400" y="374" text-anchor="middle" font-size="15" font-weight="700" fill="#23291F">Your DNS host</text>
+<text x="400" y="396" text-anchor="middle" font-size="12.5" fill="#6B6F62">CNAME trellis → pages.dev</text>
+<!-- Supabase -->
+<rect x="575" y="150" width="260" height="200" rx="12" fill="#E3E9DE" stroke="#3C5B3E"/>
+<text x="705" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#2A4029">Supabase</text>
+<text x="705" y="210" text-anchor="middle" font-size="12.5" fill="#2A4029">Database + row-level security</text>
+<text x="705" y="232" text-anchor="middle" font-size="12.5" fill="#2A4029">Sign-in by emailed code</text>
+<text x="705" y="254" text-anchor="middle" font-size="12.5" fill="#2A4029">Edge Functions: pco-sync, pco-people</text>
+<text x="705" y="276" text-anchor="middle" font-size="12.5" fill="#2A4029">pg_cron: sync every night</text>
+<text x="705" y="298" text-anchor="middle" font-size="12.5" fill="#2A4029">ministry_settings (your Settings)</text>
+<!-- Resend -->
+<rect x="610" y="400" width="190" height="70" rx="12" fill="#fff" stroke="#D9D2BE"/>
+<text x="705" y="430" text-anchor="middle" font-size="15" font-weight="700" fill="#23291F">Resend</text>
+<text x="705" y="451" text-anchor="middle" font-size="12.5" fill="#6B6F62">sends the sign-in codes</text>
+<!-- PCO -->
+<rect x="610" y="50" width="190" height="70" rx="12" fill="#fff" stroke="#D9D2BE"/>
+<text x="705" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#23291F">Planning Center</text>
+<text x="705" y="101" text-anchor="middle" font-size="12.5" fill="#6B6F62">Groups, People, Workflows</text>
+<g stroke="#6B6F62" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M210 255 H296"/>
+<path d="M400 180 V211"/>
+<path d="M400 340 V299"/>
+<path d="M500 255 H586" stroke-dasharray="5 4"/>
+<path d="M500 125 C560 125 560 190 586 200"/>
+<path d="M705 350 V396"/>
+<path d="M705 150 V124"/>
+</g>
+<text x="252" y="246" text-anchor="middle" font-size="11.5" fill="#6B6F62">opens</text>
+<text x="545" y="246" text-anchor="middle" font-size="11.5" fill="#6B6F62">reads/writes</text>
+<text x="548" y="150" font-size="11.5" fill="#6B6F62">backup, deploy</text>
+<text x="712" y="380" font-size="11.5" fill="#6B6F62">SMTP</text>
+<text x="712" y="140" font-size="11.5" fill="#6B6F62">nightly sync</text>
+<text x="408" y="200" font-size="11.5" fill="#6B6F62">push = deploy</text>
+<text x="408" y="322" font-size="11.5" fill="#6B6F62">your address</text>
+<text x="480" y="500" text-anchor="middle" font-size="12.5" fill="#6B6F62">Each service has a free plan (see “What it costs” in the guide). Nothing runs on anyone’s own computer.</text>
+</g></svg>

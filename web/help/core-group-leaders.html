@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}</style>
+<title>Trellis for Core Group Leaders</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one phone-width reading column; each topic is a short section with its screenshot beside the steps on wide screens, stacked on phones. Colors follow Trellis itself. */
+  :root {
+    --bg: #F2EFE6; --card: #FBFAF5; --sunken: #E7E2D3; --ink: #23291F; --soft: #55594C; --line: #D9D2BE;
+    --vine: #3C5B3E; --vine-tint: #E3E9DE; --gold: #B9862F; --gold-tint: #F3E6C9; --alert: #9C4433;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #1B1F18; --card: #242920; --sunken: #15180F; --ink: #EDE9DC; --soft: #A7AC98; --line: #3A4033;
+    --vine: #7FA579; --vine-tint: #263424; --gold: #D9AC5C; --gold-tint: #332A17; --alert: #D98D7C; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #1B1F18; --card: #242920; --sunken: #15180F; --ink: #EDE9DC; --soft: #A7AC98; --line: #3A4033;
+    --vine: #7FA579; --vine-tint: #263424; --gold: #D9AC5C; --gold-tint: #332A17; --alert: #D98D7C; color-scheme: dark; }
+
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 880px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.1; }
+  h2 { font-size: 23px; line-height: 1.2; }
+  p { margin: 0; }
+  a { color: var(--vine); }
+  b, strong { font-weight: 600; }
+
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--soft); font-size: 14px; }
+  .brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+  .lede { font-size: 18px; color: var(--soft); max-width: 60ch; margin-top: 12px; }
+  .site { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+  .site code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; color: var(--vine); font-weight: 600; word-break: break-all; }
+
+  nav.toc { margin: 26px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a { text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+  nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--vine); color: var(--vine); outline: none; }
+
+  section { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px 36px; align-items: start; padding-block: 34px; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; }
+  section.wide { grid-template-columns: minmax(0, 1fr); }
+  .text { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 62ch; }
+  .text ul, .text ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+  .shots { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .wide .shots { flex-direction: row; flex-wrap: wrap; }
+  .wide .shots figure { flex: 1 1 260px; max-width: 320px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  figcaption { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  .btn { display: inline-block; font-size: 14px; font-weight: 500; border: 1px solid var(--line); background: var(--card); border-radius: 7px; padding: 1px 8px; white-space: nowrap; }
+  .tip { background: var(--vine-tint); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+  .note { background: var(--gold-tint); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+  .flag { color: var(--alert); font-weight: 600; white-space: nowrap; }
+  .who { font-size: 14px; color: var(--soft); }
+  footer { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 8px; color: var(--soft); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+
+  @media (max-width: 700px) {
+    section { grid-template-columns: minmax(0, 1fr); }
+    .shots figure { max-width: 360px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  html { scroll-behavior: smooth; }
+  .back { display: inline-block; margin-bottom: 14px; font-size: 14px; color: var(--vine); text-decoration: none; font-weight: 500; }
+  .back:hover, .back:focus-visible { text-decoration: underline; }
+</style>
+
+</head>
+<body>
+<div class="page">
+  <a class="back" href="./">← All Trellis guides</a>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 38V6" stroke="var(--vine)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 12C20 12 12 10 10 4" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 20C20 20 28 18 30 12" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 28C20 28 12 26 10 20" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="10" cy="4" r="2.6" fill="var(--gold)"/><circle cx="30" cy="12" r="2.6" fill="var(--gold)"/>
+        <circle cx="10" cy="20" r="2.6" fill="var(--gold)"/><circle cx="20" cy="38" r="2.6" fill="var(--vine)"/>
+      </svg>
+      Core Group Leaders
+    </div>
+    <h1>Using Trellis as a Core Group Leader</h1>
+    <p class="lede">Trellis is where you keep track of the people you disciple: when you met, what you talked about, which Core Competencies you’ve covered, and what to pray for. Your Resource Team Leader sees the same lists, so you’re both on the same page.</p>
+    <div class="site">Open Trellis at your ministry’s Trellis address</div>
+    <nav class="toc" aria-label="Topics">
+      <a href="#sign-in">Sign in</a><a href="#your-page">Your page</a><a href="#resource-team">Your Resource Team</a>
+      <a href="#bible-study">Bible study attendance</a><a href="#disciple">Who you disciple</a><a href="#log">Log a meeting</a>
+      <a href="#competencies">Core Competencies</a><a href="#prayer">Prayer requests</a><a href="#milestones">Spiritual Milestones</a><a href="#edit">Adding and fixing things</a>
+      <a href="#fighting-for">Fighting for</a><a href="#workflows">Workflows</a>
+    </nav>
+    <p class="who">Screenshots use made-up names. Yours will show your own team and the people you disciple.</p>
+  </header>
+
+  <section id="sign-in">
+    <div class="text">
+      <h2>Sign in</h2>
+      <ol>
+        <li>Go to your ministry’s Trellis address.</li>
+        <li>Type your <b>primary email address in Planning Center</b>, the one on your Planning Center profile, and tap <span class="btn">Email me a code</span>.</li>
+        <li>Check your email for a message from <b>Trellis</b> with a 6-digit code. It can take a minute to arrive.</li>
+        <li>Type the code into Trellis and tap <span class="btn">Sign in</span>.</li>
+      </ol>
+      <p class="tip">A code works for one hour. If it doesn’t arrive, check your junk folder or tap <b>Send a new code</b>. Only the newest code works.</p>
+      <p class="note">If Trellis says you don’t have access yet, your email in Planning Center may be different from the one you typed, or you may not be linked to Planning Center yet. Ask your Resource Team Leader to let an admin know.</p>
+      <p class="tip">On your phone, use <b>Add to Home Screen</b> in your browser’s share menu so Trellis opens like an app. You stay signed in on that device.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/01-sign-in.png" alt="The Sign in to Trellis screen, with an email box and an Email me a code button." width="780" height="1040" loading="lazy"><figcaption>Type your Planning Center email.</figcaption></figure>
+      <figure><img src="img/02-code.png" alt="The Check your email screen, with a code typed into the box and a Sign in button." width="780" height="1200" loading="lazy"><figcaption>Type the code from your email.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="your-page">
+    <div class="text">
+      <h2>Your page</h2>
+      <p>After you sign in, you land on your own page. Scroll down to find, in this order:</p>
+      <ul>
+        <li><b>Resource Team</b>: your team, who disciples you, and your log with them</li>
+        <li><b>Bible study attendance</b> for each Core Group you lead</li>
+        <li><b>Who you disciple</b>, with a profile for each person</li>
+        <li><b>Who you’re fighting for</b></li>
+        <li><b>Your Workflows</b> from Planning Center</li>
+      </ul>
+      <p>The <span class="btn">Edit</span> button at the top is how you add or remove names and fix entries. More on that <a href="#edit">below</a>.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/03-top.png" alt="The top of a Core Group Leader's page in Trellis: the Edit, Dark mode and Sign out buttons, the leader's name, and the Resource Team section." width="780" height="1400" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="resource-team">
+    <div class="text">
+      <h2>Your Resource Team</h2>
+      <p>This shows your team’s <b>Resource Team Leaders</b>, who you’re <b>discipled by</b>, and everyone else on your <b>Resource Team</b>.</p>
+      <p>Tap <span class="btn">Discipleship log ▾</span> next to your Resource Team Leader’s name to see the meetings they’ve logged with you, newest first. Only they can change it.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/04-resource-team.png" alt="The Resource Team section with the Discipleship log opened, showing two meetings with dates and topics." width="780" height="816" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="bible-study">
+    <div class="text">
+      <h2>Bible study attendance</h2>
+      <p>This comes from Planning Center every night, so take attendance there as usual. A filled dot means present, an empty dot means absent, and a blank means no record.</p>
+      <ul>
+        <li>On a phone, <b>swipe the table sideways</b> to see every week and the attendance rate.</li>
+        <li><b>Underlined names</b> are people you or your co-leader disciple. Tap one to open their profile.</li>
+        <li><b>Orange names</b> are group members no one is discipling yet.</li>
+        <li>A <span class="flag">42 days</span> tag means that member hasn’t been to a Core Group Bible study in <b>30 days or more</b> (<b>not yet</b> if they never have), and a red line above the table says how many. Days during campus breaks don’t count.</li>
+        <li><b>Faded dates</b> fell during an campus break. They stay in the table but don’t count toward any rate or average.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure><img src="img/05-attendance.png" alt="Two Core Group attendance tables with names, dates, filled and empty dots, and an attendance rate column." width="700" height="1710" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="disciple">
+    <div class="text">
+      <h2>Who you disciple</h2>
+      <p>Each person you disciple has a line showing your meetings together, Core Competencies covered, the last time they came to Bible study, and the last time you met.</p>
+      <p>If you haven’t met with someone in 14 days (not counting campus breaks), their name gets a red flag like <span class="flag">⚠ No meeting in 22 days</span>. Logging a meeting clears it.</p>
+      <p>Tap a name to open that person’s <b>discipleship profile</b>.</p>
+      <p class="tip">Meetings your Resource Team Leader recorded in your weekly report count too. They show as “week of …”.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/06-who-you-disciple.png" alt="The Who you disciple list with three people, each showing meetings, competencies, last Bible study and last met." width="700" height="822" loading="lazy"></figure>
+      <figure><img src="img/16-alert.png" alt="A name flagged with No meeting in 22 days." width="616" height="158" loading="lazy"><figcaption>The 14-day flag.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="log">
+    <div class="text">
+      <h2>Log a meeting</h2>
+      <p>Each time you meet with someone, open their profile and fill in the <b>Discipleship meeting log</b>:</p>
+      <ol>
+        <li>Check the <b>date</b>. It starts on today.</li>
+        <li>If you went through a Core Competency, pick it from the list. It gets checked off for you.</li>
+        <li>Type what you talked about.</li>
+        <li>Tap <span class="btn">Log meeting</span>.</li>
+      </ol>
+      <p>The boxes at the top of the profile update as you go. <b>Bible studies attended</b> counts the Core Group meetings they were marked present at in Planning Center, out of every meeting with attendance taken for them, with a percentage. Your Resource Team Leader can press <b>Sync from your log</b> on your weekly report to check off everyone you met with that week, so logging here saves them from asking.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/11-profile-top.png" alt="The top of a discipleship profile with five boxes: Bible studies attended, meetings together, Core Competencies, last at Bible Study, last met." width="780" height="1280" loading="lazy"></figure>
+      <figure><img src="img/13-meeting-log.png" alt="The Discipleship meeting log form filled in, with a Log meeting button and two earlier meetings below." width="608" height="568" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="competencies">
+    <div class="text">
+      <h2>Core Competencies</h2>
+      <p>Tap <b>Core Competencies</b> on a profile to open the checklist of all 19. Each one links to its materials on SharePoint. Tap the link to open the lesson before you meet.</p>
+      <p>Check a box when you’ve covered a competency together. The date is saved with it.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/12-competencies.png" alt="The Core Competencies checklist grouped into Foundations, Growth and Sending, with links to materials." width="608" height="1586" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="prayer">
+    <div class="text">
+      <h2>Prayer requests, praise reports and notes</h2>
+      <p>Keep a running list of what to pray for and celebrate. Pick <b>Prayer request</b>, <b>Praise report</b> or <b>Other</b>, type it, and tap <span class="btn">Add</span>. The newest is at the top, so you can look back before you meet again.</p>
+      <p class="note">Your Resource Team Leaders and Trellis admins see these under <b>Headlines</b>, so they can pray too. Write what you’d be comfortable with them reading.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/14-prayer.png" alt="The prayer requests form with a request typed in, and earlier prayer requests, praise reports and notes below." width="608" height="924" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="milestones">
+    <div class="text">
+      <h2>Spiritual Milestones</h2>
+      <p>Each profile ends with <b>Spiritual Milestones</b>: salvations, baptisms and healings reported in Trellis, plus what Planning Center has on the person’s Spiritual Milestones tab and in their Spiritual Milestones notes. Each line says where it came from.</p>
+      <p class="tip">Planning Center milestones only show for people linked to Planning Center. Admins report new milestones from the Dashboard.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/12-profile-milestones.png" alt="The Spiritual Milestones section with a Planning Center note about a salvation and a Baptized in Water box." width="640" height="452" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="edit">
+    <div class="text">
+      <h2>Adding and fixing things with Edit</h2>
+      <p>Tap <span class="btn">Edit</span> at the top of the page. It turns gold and reads <b>Done editing</b>. While it’s on, you can:</p>
+      <ul>
+        <li><b>Add someone</b> to who you disciple or who you’re fighting for. Start typing their name. If they’re in Planning Center, pick them from the list. If not, choose <b>Add “…” not in Planning Center yet</b>.</li>
+        <li><b>Remove someone</b> with the <b>×</b> next to their name. Their meetings and notes are kept, and come back if you add them again.</li>
+        <li><b>Edit or remove</b> a meeting or note on a profile.</li>
+        <li><b>Uncheck</b> a Core Competency checked by mistake.</li>
+      </ul>
+      <p>Tap <span class="btn">Done editing</span> when you’re finished. You don’t need Edit to log a meeting, add a prayer request, or check off a competency.</p>
+      <p class="tip">Your lists are the same ones your Resource Team Leader sees on your weekly report. A change here shows up there too.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/09-edit-button.png" alt="The top of the page with the Done editing button highlighted and a banner saying edit mode is on." width="780" height="660" loading="lazy"><figcaption>Edit is on.</figcaption></figure>
+      <figure><img src="img/10-add-name.png" alt="Typing a name in the add box shows a match from Planning Center and an option to add the name as typed." width="780" height="1098" loading="lazy"><figcaption>Adding a name.</figcaption></figure>
+      <figure><img src="img/15-edit-log.png" alt="The meeting log with edit and remove links next to each meeting." width="608" height="572" loading="lazy"><figcaption>Fixing a meeting.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="fighting-for">
+    <div class="text">
+      <h2>Who you’re fighting for</h2>
+      <p>These are the people you’re praying for and pursuing. Most won’t be in Planning Center yet, and that’s fine. Add them with <span class="btn">Edit</span> on, the same way as above.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/07-fighting-for.png" alt="The Who you're fighting for section with one name." width="700" height="256" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="workflows">
+    <div class="text">
+      <h2>Your Workflows</h2>
+      <p>Open <b>New Contact</b> and <b>Inactive Members</b> cards assigned to you in Planning Center, with the step each person is on and when the card last changed. To move someone forward, do it in Planning Center. Trellis picks it up overnight.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/08-workflows.png" alt="The Your Workflows section listing two people with their workflow, step and the date the card last changed." width="700" height="420" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Questions or something looks wrong?</b> Ask your Resource Team Leader, or tap <b>Report an issue</b> at the bottom of any Trellis page.</p>
+  </footer>
+</div>
+</body>
+</html>

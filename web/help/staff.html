@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}</style>
+<title>Trellis for Staff</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one phone-width reading column; each topic is a short section with its screenshot beside the steps on wide screens, stacked on phones. Colors follow Trellis itself. */
+  :root {
+    --bg: #F2EFE6; --card: #FBFAF5; --sunken: #E7E2D3; --ink: #23291F; --soft: #55594C; --line: #D9D2BE;
+    --vine: #3C5B3E; --vine-tint: #E3E9DE; --gold: #B9862F; --gold-tint: #F3E6C9; --alert: #9C4433;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #1B1F18; --card: #242920; --sunken: #15180F; --ink: #EDE9DC; --soft: #A7AC98; --line: #3A4033;
+    --vine: #7FA579; --vine-tint: #263424; --gold: #D9AC5C; --gold-tint: #332A17; --alert: #D98D7C; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #1B1F18; --card: #242920; --sunken: #15180F; --ink: #EDE9DC; --soft: #A7AC98; --line: #3A4033;
+    --vine: #7FA579; --vine-tint: #263424; --gold: #D9AC5C; --gold-tint: #332A17; --alert: #D98D7C; color-scheme: dark; }
+
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 880px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.1; }
+  h2 { font-size: 23px; line-height: 1.2; }
+  p { margin: 0; }
+  a { color: var(--vine); }
+  b, strong { font-weight: 600; }
+
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--soft); font-size: 14px; }
+  .brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+  .lede { font-size: 18px; color: var(--soft); max-width: 60ch; margin-top: 12px; }
+  .site { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+  .site code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; color: var(--vine); font-weight: 600; word-break: break-all; }
+
+  nav.toc { margin: 26px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a { text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+  nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--vine); color: var(--vine); outline: none; }
+
+  section { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px 36px; align-items: start; padding-block: 34px; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; }
+  section.wide { grid-template-columns: minmax(0, 1fr); }
+  .text { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 62ch; }
+  .text ul, .text ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+  .shots { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .wide .shots { flex-direction: row; flex-wrap: wrap; }
+  .wide .shots figure { flex: 1 1 260px; max-width: 320px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  figcaption { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  .btn { display: inline-block; font-size: 14px; font-weight: 500; border: 1px solid var(--line); background: var(--card); border-radius: 7px; padding: 1px 8px; white-space: nowrap; }
+  .tip { background: var(--vine-tint); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+  .note { background: var(--gold-tint); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+  .flag { color: var(--alert); font-weight: 600; white-space: nowrap; }
+  .who { font-size: 14px; color: var(--soft); }
+  footer { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 8px; color: var(--soft); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+  code.sql { display: block; white-space: pre; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--sunken); border-radius: 8px; padding: 10px 12px; }
+
+  @media (max-width: 700px) {
+    section { grid-template-columns: minmax(0, 1fr); }
+    .shots figure { max-width: 360px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  html { scroll-behavior: smooth; }
+  .back { display: inline-block; margin-bottom: 14px; font-size: 14px; color: var(--vine); text-decoration: none; font-weight: 500; }
+  .back:hover, .back:focus-visible { text-decoration: underline; }
+</style>
+
+</head>
+<body>
+<div class="page">
+  <a class="back" href="./">← All Trellis guides</a>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 38V6" stroke="var(--vine)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 12C20 12 12 10 10 4" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 20C20 20 28 18 30 12" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 28C20 28 12 26 10 20" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="10" cy="4" r="2.6" fill="var(--gold)"/><circle cx="30" cy="12" r="2.6" fill="var(--gold)"/>
+        <circle cx="10" cy="20" r="2.6" fill="var(--gold)"/><circle cx="20" cy="38" r="2.6" fill="var(--vine)"/>
+      </svg>
+      Staff
+    </div>
+    <h1>Using Trellis as Staff</h1>
+    <p class="lede">Trellis is where you turn in your Weekly Staff Report, keep your goals, Rocks and assessments, and log discipleship meetings with staff you disciple. Your profile is seen only by you and admins; your assessments also appear on the Staff Team Map for everyone on staff.</p>
+    <div class="site">Open Trellis at your ministry’s Trellis address</div>
+    <nav class="toc" aria-label="Topics">
+    </nav>
+    <p class="who">Screenshots use made-up names. Yours will show your own people and teams.</p>
+  </header>
+
+  <section id="sign-in">
+    <div class="text">
+      <h2>Sign in</h2>
+      <ol>
+        <li>Go to your ministry’s Trellis address.</li>
+        <li>Type the <b>email address an admin set up for you</b> and tap <span class="btn">Email me a code</span>.</li>
+        <li>Check your email for a message from <b>Trellis</b> with a 6-digit code. It can take a minute to arrive.</li>
+        <li>Type the code into Trellis and tap <span class="btn">Sign in</span>.</li>
+      </ol>
+      <p class="tip">A code works for one hour. If it doesn’t arrive, check your junk folder or tap <b>Send a new code</b>. Only the newest code works.</p>
+      <p class="note">If Trellis says you don’t have access yet, ask a Trellis admin to add your email.</p>
+      <p class="tip">On your phone, use <b>Add to Home Screen</b> in your browser’s share menu so Trellis opens like an app. You stay signed in on that device.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/01-sign-in.png" alt="The Sign in to Trellis screen, with an email box and an Email me a code button." width="780" height="1040" loading="lazy"><figcaption>Type your email.</figcaption></figure>
+      <figure><img src="img/02-code.png" alt="The Check your email screen, with a code typed into the box and a Sign in button." width="780" height="1200" loading="lazy"><figcaption>Type the code from your email.</figcaption></figure>
+    </div>
+  </section>
+  <section id="your-page">
+    <div class="text">
+      <h2>Your page</h2>
+      <p>Trellis opens on <b>Staff Development</b>: this week’s Weekly Staff Report at the top, and a <b>My profile</b> button below it.</p>
+      <p>If you also lead a Resource Team or a Core Group, you’ll open on that page instead. Tap <span class="btn">Staff</span> at the top to get here.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/s-top.png" alt="The Staff Development page with this week’s Weekly Staff Report." width="780" height="1688" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="report">
+    <div class="text">
+      <h2>Turn in your Weekly Staff Report</h2>
+      <p>Fill this in once a week. It’s <b>due Monday at 5 pm</b> and asks about the 7 days before. Answers save as you tap; there is no Submit button.</p>
+      <ol>
+        <li><b>Staff cohort event</b> on the calendar in the next 30 days? Yes or No.</li>
+        <li><b>At least one touch with a non-Core Group Leader</b> in the last 7 days? Yes or No.</li>
+        <li><b>Did you sabbath</b> in the last 7 days? Yes or No.</li>
+        <li><b>Did you attend church this past Sunday?</b> Yes or No.</li>
+        <li><b>Days you spent time with Jesus</b> in the last 7 days: 0–7.</li>
+        <li><b>Your availability:</b> 1–2 has room, 3–4 on target, 5 at capacity.</li>
+        <li><b>Rating</b> of the most recent leaders’ meeting: 1–10, or Did not attend. At 7 or below, say why.</li>
+      </ol>
+      <p>Once every question is answered, the top shows <b>✓ Turned in</b> with the date. Reports turned in after Monday at 5 pm count as late.</p>
+      <p class="tip">You can look back at earlier weeks in the <b>Filled Out the Week of</b> box, but you can’t change them.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/s-report.png" alt="The Weekly Staff Report with Yes and No buttons, days with Jesus, availability and the rating." width="732" height="1694" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="profile">
+    <div class="text">
+      <h2>Your profile</h2>
+      <p>Tap <b>My profile</b>. Only you and admins can see it. It opens with your <b>Weekly Staff Reports</b> for the school year: reports filed, on time, availability (with your last-4-weeks average), days with Jesus, sabbaths, Sundays at church, touches, cohort events and rating.</p>
+      <p>Tap any number to see the reports behind it. The charts below show your availability and days with Jesus week by week.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/s-profile-top.png" alt="The top of a staff profile with the Weekly Staff Reports tiles." width="780" height="1688" loading="lazy"></figure>
+      <figure><img src="img/s-reports.png" alt="Report tiles and two weekly charts: availability and days with Jesus." width="732" height="1480" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="discipleship">
+    <div class="text">
+      <h2>Discipleship</h2>
+      <p>This shows who disciples you on staff, who you disciple on staff, and the students you disciple: the Core Group Leaders you lead as a Resource Team Leader and the students you meet with yourself.</p>
+      <p><b>Meeting notes</b> lists the notes from your meetings with the person who disciples you, newest first.</p>
+      <p>Tap a card to open that meeting log.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/s-discipleship.png" alt="The Discipleship section: discipled by, discipling on staff, students, and meeting notes." width="732" height="1136" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="goals">
+    <div class="text">
+      <h2>Goals and Rocks</h2>
+      <p>Two sections, each by quarter. <b>Goals</b> are the personal goals from your quarterly Staff Evaluation. <b>Rocks</b> are your quarterly priorities.</p>
+      <ol>
+        <li>For a goal, pick the quarter, type it, and tap <span class="btn">Add</span>.</li>
+        <li>As the quarter goes, set its status from the menu: In progress, Done, Partly done or Not done.</li>
+        <li>Tap <b>×</b> to remove one.</li>
+      </ol>
+    </div>
+    <div class="shots">
+      <figure><img src="img/s-goals.png" alt="The Goals section for the current quarter with two goals, their status menus, and the Add box." width="732" height="602" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="assessments">
+    <div class="text">
+      <h2>Assessments</h2>
+      <p>Tap <span class="btn">Edit</span> in the Assessments box to enter your StrengthsFinder top 5, Working Genius (geniuses, competencies and frustrations), APEST and Enneagram. Tap <span class="btn">Save</span> when you’re done.</p>
+      <p>Below your assessments, tap <b>See the whole staff team mapped out</b> for the <b>Staff Team Map</b>. It puts everyone on staff side by side:</p>
+      <ul>
+        <li>a nine-pointed Enneagram figure;</li>
+        <li>an APEST pentagon with the team’s average shape;</li>
+        <li>Working Genius laid out from idea to finish, with whose genius, competency or frustration each one is;</li>
+        <li>everyone’s StrengthsFinder top 5, coloured by domain;</li>
+        <li>a few fun facts about the team.</li>
+      </ul>
+      <p>Three tabs at the top change how you explore:</p>
+      <ul>
+        <li><b>Spotlight:</b> tap a person for their card: who they’re most alike, who covers their Working Genius frustrations, and where they bring energy others lack. Or tap anything on a chart (an Enneagram number or triad, a Working Genius, a strength, a domain, an APEST gift, or a fun fact) to see who shares it, with a short definition of what it means.</li>
+        <li><b>Compare two:</b> pick two people to see their assessments side by side, the strengths you share, where one’s genius covers the other’s frustration, and how many Working Geniuses you cover together.</li>
+        <li><b>Build a team:</b> pick the people for a meeting, retreat or project. Trellis shows which Working Geniuses are in the room and which are missing, with faces you can tap to add someone who fills the gap, plus the group’s strengths, APEST gifts and Enneagram triads. <b>Quick picks</b> fill the room with one tap: one button for each function, and one for the Visionary–Integrator pairing, which also shows how the two fit together.</li>
+      </ul>
+      <p class="note">Everyone on staff can see the Team Map. It shows only names and assessments; the rest of your profile stays between you and admins.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/s-teammap.png" alt="The Staff Team Map: names to tap, fun facts, and the Enneagram figure with each person beside their type." width="780" height="2260" loading="lazy"></figure>
+      <figure><img src="img/s-assess.png" alt="The Assessments form with menus for StrengthsFinder, Working Genius, APEST and Enneagram." width="732" height="1344" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="log">
+    <div class="text">
+      <h2>Log meetings with staff you disciple</h2>
+      <p>If you disciple someone on staff, their card appears under <b>Discipling on staff</b> on your profile.</p>
+      <ol>
+        <li>Tap their card to open your meeting log with them.</li>
+        <li>Check the date, type notes (what you talked about, prayer requests, next steps), and tap <span class="btn">Log meeting</span>.</li>
+        <li>To fix an entry, tap <b>Edit</b> or <b>Remove</b> beside it.</li>
+      </ol>
+      <p class="note">The log is seen by the two of you and admins. The log kept by the person who disciples you is view only for you.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/s-log.png" alt="A meeting log between two staff members, with the date, notes box and Log meeting button." width="780" height="1310" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="can-change" class="wide">
+    <div class="text">
+      <h2>What you can and can’t change</h2>
+      <ul>
+        <li><b>You can</b> turn in this week’s report, add and update your goals and assessments, and log, edit and remove meetings with staff you disciple.</li>
+        <li><b>Only admins can</b> change a past week’s report, set your staff status (for example Career, Associate, Intern), or see other staff members’ profiles.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Questions or something looks wrong?</b> Ask a Trellis admin, or tap <b>Report an issue</b> at the bottom of any Trellis page.</p>
+  </footer>
+</div>
+</body>
+</html>

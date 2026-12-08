@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trellis starter — roster to SQL</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #F2EFE6; --raised: #FBFAF5; --ink: #23291F; --soft: #55594C; --line: #D9D2BE; --vine: #3C5B3E; --gold: #B9862F; --danger: #9C4433; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 70px; }
+  h1 { font-family: Georgia, serif; font-size: 30px; margin: 0 0 4px; }
+  h2 { font-family: Georgia, serif; font-size: 20px; margin: 0 0 8px; }
+  .sub { color: var(--soft); margin: 0 0 22px; }
+  section { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 0 0 16px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
+  small { display: block; color: var(--soft); font-weight: 400; font-size: 12.5px; }
+  input[type=text], input[type=date], textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  textarea { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 16px; }
+  button, .btn { display: inline-block; font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--vine); background: var(--vine); color: #fff; cursor: pointer; text-decoration: none; margin: 10px 8px 0 0; }
+  .btn.alt, button.alt { background: var(--raised); color: var(--vine); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--soft); font-size: 12px; }
+  .warn { color: var(--danger); }
+  .ok { color: var(--vine); font-weight: 600; }
+  ul.msgs { margin: 8px 0 0; padding-left: 20px; }
+  code { background: #ECE7D8; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .note { border-left: 4px solid var(--gold); padding: 6px 12px; background: #F8F1E0; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Trellis starter</h1>
+  <p class="sub">Turn your roster spreadsheet into one SQL script that fills an empty Trellis: the school year, your admins, Resource Teams, Resource Team Leaders, Core Group Leaders, staff and breaks. Everything happens in this browser tab; nothing is uploaded.</p>
+
+  <section>
+    <h2>1. The school year</h2>
+    <div class="row">
+      <div><label for="syName">Name</label><input type="text" id="syName" placeholder="2026-2027" /></div>
+      <div><label for="syStart">Starts</label><input type="date" id="syStart" /></div>
+      <div><label for="syEnd">Ends</label><input type="date" id="syEnd" /></div>
+      <div><label for="syNew">New profiles count from <small>Optional: for conversion and retention rates (e.g. the end of last spring)</small></label><input type="date" id="syNew" /></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Your roster</h2>
+    <p>One row per person per role. <a class="btn alt" href="roster-template.csv" download>Download the template (CSV)</a></p>
+    <table>
+      <thead><tr><th>Column</th><th>What goes in it</th></tr></thead>
+      <tbody>
+        <tr><td><code>role</code></td><td><b>admin</b> (sees and edits everything), <b>rtl</b> (Resource Team Leader), <b>cgl</b> (Core Group Leader) or <b>staff</b>. Someone with two roles gets two rows.</td></tr>
+        <tr><td><code>full_name</code></td><td>First and last name, spelled the way Planning Center has it.</td></tr>
+        <tr><td><code>email</code></td><td>The address they sign in with. Required for admins, RTLs and staff; optional for CGLs (the nightly Planning Center sync fills theirs in).</td></tr>
+        <tr><td><code>team</code></td><td>For rtl and cgl rows: the Resource Team, e.g. <i>Casey's Resource Team</i>.</td></tr>
+        <tr><td><code>discipled_by</code></td><td>For cgl rows: the Resource Team Leader who disciples them (must be an rtl on the same team). For staff rows: the staff member who disciples them, if any.</td></tr>
+        <tr><td><code>co_leader</code></td><td>For cgl rows: the other leader of their Core Group, if they co-lead one.</td></tr>
+        <tr><td><code>staff_status</code></td><td>For staff rows: e.g. Career, Associate, Intern.</td></tr>
+      </tbody>
+    </table>
+    <label for="csvFile">Choose your CSV <small>Excel or Google Sheets: File → Download / Save as → CSV</small></label>
+    <input type="file" id="csvFile" accept=".csv,text/csv" />
+    <label for="csvText">…or paste it here</label>
+    <textarea id="csvText" rows="9" spellcheck="false" placeholder="role,full_name,email,team,discipled_by,co_leader,staff_status"></textarea>
+  </section>
+
+  <section>
+    <h2>3. Breaks <small style="display:inline">(optional)</small></h2>
+    <p class="sub" style="margin:0">Weeks when classes are out: Trellis pauses its stats and reports aren't due. One per line: <code>Name, first day, last day</code>.</p>
+    <textarea id="breaks" rows="5" spellcheck="false" placeholder="Thanksgiving Break, 2026-11-25, 2026-11-29&#10;Winter Break, 2026-12-12, 2027-01-10&#10;Spring Break, 2027-03-13, 2027-03-21"></textarea>
+  </section>
+
+  <button id="make">Make the SQL</button>
+
+  <section id="out" hidden>
+    <h2>4. Check, then run it</h2>
+    <div id="summary"></div>
+    <ul class="msgs" id="msgs"></ul>
+    <div class="note">In Supabase, open <b>SQL Editor → New query</b>, paste this, and press <b>Run</b>. It is safe to run again: people, teams and pairings already there are kept, not doubled.</div>
+    <textarea id="sql" rows="18" spellcheck="false" readonly></textarea>
+    <button id="copy">Copy SQL</button><button class="alt" id="dl">Download .sql</button>
+  </section>
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var COLORS = ["green", "navy", "gold", "purple", "rose", "teal"];
+  function parseCSV(text) {
+    var rows = [], row = [], f = "", q = false;
+    text = String(text || "").replace(/^﻿/, "");
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+      else f += c;
+    }
+    if (f !== "" || row.length) { row.push(f); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (x) { return String(x).trim(); }); });
+  }
+  function sq(s) { return s == null || s === "" ? "null" : "'" + String(s).replace(/'/g, "''") + "'"; }
+  function key(n) { return String(n || "").trim().toLowerCase().replace(/\s+/g, " "); }
+  function slug(n) { return String(n || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "team"; }
+  function li(cls, html) { var x = document.createElement("li"); x.className = cls; x.innerHTML = html; $("msgs").appendChild(x); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  $("csvFile").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var fr = new FileReader(); fr.onload = function () { $("csvText").value = fr.result; }; fr.readAsText(f);
+  });
+
+  $("make").addEventListener("click", function () {
+    $("msgs").innerHTML = ""; $("out").hidden = false;
+    var warn = 0;
+    function w(m) { warn++; li("warn", m); }
+    var sy = { name: $("syName").value.trim(), start: $("syStart").value, end: $("syEnd").value, since: $("syNew").value };
+    if (!sy.name || !sy.start || !sy.end) w("Fill in the school year's name, start and end.");
+    var rows = parseCSV($("csvText").value);
+    if (!rows.length) { w("Choose or paste your roster CSV."); }
+    var head = (rows.shift() || []).map(function (h) { return key(h).replace(/ /g, "_"); });
+    var col = function (r, name) { var i = head.indexOf(name); return i < 0 ? "" : String(r[i] || "").trim(); };
+    if (rows.length && (head.indexOf("role") < 0 || head.indexOf("full_name") < 0)) w("The first row must be the column names: role, full_name, email, team, discipled_by, co_leader, staff_status.");
+
+    var people = {}, teams = {}, teamOrder = [], rtls = [], cgls = [], staff = [], admins = [];
+    rows.forEach(function (r, i) {
+      var role = key(col(r, "role")), name = col(r, "full_name").replace(/\s+/g, " "), email = col(r, "email").toLowerCase();
+      var line = "Row " + (i + 2) + " (" + esc(name || "no name") + ")";
+      if (!name) { w(line + ": no full_name."); return; }
+      if (["admin", "rtl", "cgl", "staff"].indexOf(role) < 0) { w(line + ": role must be admin, rtl, cgl or staff."); return; }
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { w(line + ": “" + esc(email) + "” isn't an email address."); email = ""; }
+      var p = people[key(name)] || (people[key(name)] = { name: name, email: "" });
+      if (email) { if (p.email && p.email !== email) w(line + ": two different emails for " + esc(name) + "; using " + esc(p.email) + "."); else p.email = email; }
+      var team = col(r, "team");
+      if ((role === "rtl" || role === "cgl") && !team) { w(line + ": " + role + " rows need a team."); return; }
+      if (team && !teams[key(team)]) { teams[key(team)] = { name: team, rtls: {}, cgls: [] }; teamOrder.push(key(team)); }
+      if (role === "admin") admins.push(key(name));
+      if (role === "rtl") { teams[key(team)].rtls[key(name)] = 1; rtls.push({ team: key(team), who: key(name) }); }
+      if (role === "cgl") {
+        var by = col(r, "discipled_by");
+        if (!by) { w(line + ": cgl rows need discipled_by (their Resource Team Leader)."); return; }
+        cgls.push({ team: key(team), who: key(name), by: key(by), byName: by, co: key(col(r, "co_leader")), line: line });
+        if (!people[key(by)]) people[key(by)] = { name: by.replace(/\s+/g, " "), email: "" };
+      }
+      if (role === "staff") staff.push({ who: key(name), status: col(r, "staff_status") || "Career", by: key(col(r, "discipled_by")), byName: col(r, "discipled_by") });
+    });
+    cgls.forEach(function (c) {
+      var t = teams[c.team];
+      if (!t.rtls[c.by]) { w(c.line + ": " + esc(c.byName) + " isn't an rtl on " + esc(t.name) + ", so they're added as one."); t.rtls[c.by] = 1; rtls.push({ team: c.team, who: c.by }); }
+      t.cgls.push(c);
+    });
+    staff.forEach(function (s) { if (s.by && !people[s.by]) { w(esc(s.byName) + " disciples staff but has no row; they're added by name only."); people[s.by] = { name: s.byName, email: "" }; } });
+    admins.concat(rtls.map(function (x) { return x.who; })).concat(staff.map(function (x) { return x.who; })).forEach(function (k) {
+      if (people[k] && !people[k].email) { people[k].noEmailWarned || w(esc(people[k].name) + " has no email, so they can't sign in until you add one."); people[k].noEmailWarned = true; }
+    });
+    var breaks = [];
+    $("breaks").value.split(/\n/).forEach(function (l, i) {
+      if (!l.trim()) return;
+      var p = l.split(",").map(function (x) { return x.trim(); });
+      if (p.length < 3 || !/^\d{4}-\d{2}-\d{2}$/.test(p[1]) || !/^\d{4}-\d{2}-\d{2}$/.test(p[2])) { w("Break line " + (i + 1) + ": use Name, YYYY-MM-DD, YYYY-MM-DD."); return; }
+      breaks.push(p);
+    });
+    if (!admins.length) w("No admin rows: add at least one (role admin) so someone can run Trellis.");
+
+    // ---------- SQL ----------
+    var S = [];
+    S.push("-- Trellis starter data, made " + new Date().toISOString().slice(0, 10) + " with /setup/. Safe to run more than once.");
+    S.push("begin;", "");
+    S.push("-- the school year (and make it the current one)");
+    S.push("insert into public.seasons (name, starts_on, ends_on, is_current, new_profiles_since) values (" + sq(sy.name) + ", " + sq(sy.start) + ", " + sq(sy.end) + ", false, " + sq(sy.since) + ")");
+    S.push("  on conflict (name) do update set starts_on = excluded.starts_on, ends_on = excluded.ends_on, new_profiles_since = excluded.new_profiles_since;");
+    S.push("update public.seasons set is_current = false where is_current and name <> " + sq(sy.name) + ";");
+    S.push("update public.seasons set is_current = true where name = " + sq(sy.name) + ";", "");
+    S.push("-- people: added once, matched by name (case doesn't matter); an email fills in only for someone who hasn't signed in yet");
+    Object.keys(people).forEach(function (k) {
+      var p = people[k];
+      S.push("insert into public.people (full_name, email) select " + sq(p.name) + ", " + sq(p.email) + " where not exists (select 1 from public.people where lower(full_name) = " + sq(k) + ")" +
+        (p.email ? " and not exists (select 1 from public.people where email = " + sq(p.email) + ")" : "") + ";");
+      if (p.email) S.push("update public.people set email = " + sq(p.email) + " where lower(full_name) = " + sq(k) + " and user_id is null and email is distinct from " + sq(p.email) + " and not exists (select 1 from public.people o where o.email = " + sq(p.email) + ");");
+    });
+    if (admins.length) S.push("update public.people set is_admin = true where lower(full_name) in (" + admins.map(sq).join(", ") + ");");
+    S.push("");
+    function pid(k) { return "(select id from public.people where lower(full_name) = " + sq(k) + " order by created_at limit 1)"; }
+    var season = "(select id from public.seasons where name = " + sq(sy.name) + ")";
+    teamOrder.forEach(function (tk, i) {
+      var t = teams[tk], done = {}, pairs = [];
+      t.cgls.forEach(function (c) {
+        if (done[c.who]) return;
+        var mate = c.co && t.cgls.filter(function (x) { return x.who === c.co; })[0];
+        if (mate && !done[mate.who]) { pairs.push([people[c.who].name, people[mate.who].name]); done[mate.who] = 1; }
+        else pairs.push([people[c.who].name]);
+        done[c.who] = 1;
+      });
+      var tid = "(select id from public.teams where season_id = " + season + " and slug = " + sq(slug(t.name)) + ")";
+      S.push("-- " + t.name);
+      S.push("insert into public.teams (season_id, slug, name, color_key, pairings, position) values (" + season + ", " + sq(slug(t.name)) + ", " + sq(t.name) + ", " + sq(COLORS[i % COLORS.length]) + ", " + sq(JSON.stringify(pairs)) + "::jsonb, " + i + ")");
+      S.push("  on conflict (season_id, slug) do update set name = excluded.name, pairings = excluded.pairings;");
+      Object.keys(t.rtls).forEach(function (rk, j) {
+        S.push("insert into public.team_leads (team_id, person_id, position) values (" + tid + ", " + pid(rk) + ", " + j + ") on conflict do nothing;");
+      });
+      t.cgls.forEach(function (c, j) {
+        S.push("insert into public.discipleships (team_id, kind, leader_id, disciple_id, added_on, position) values (" + tid + ", 'resource', " + pid(c.by) + ", " + pid(c.who) + ", " + sq(sy.start) + ", " + j + ") on conflict do nothing;");
+      });
+      S.push("");
+    });
+    if (staff.length) {
+      S.push("-- staff");
+      staff.forEach(function (s, i) {
+        S.push("insert into public.staff (person_id, status, position) values (" + pid(s.who) + ", " + sq(s.status) + ", " + i + ") on conflict (person_id) do update set status = excluded.status, active = true;");
+      });
+      staff.forEach(function (s) {
+        if (s.by) S.push("insert into public.staff (person_id, position) select " + pid(s.by) + ", 99 where not exists (select 1 from public.staff where person_id = " + pid(s.by) + ");",
+          "insert into public.staff_disciplers (discipler_id, staff_id) values (" + pid(s.by) + ", " + pid(s.who) + ") on conflict do nothing;");
+      });
+      S.push("");
+    }
+    if (breaks.length) {
+      S.push("-- breaks");
+      breaks.forEach(function (b) {
+        S.push("insert into public.academic_breaks (name, starts_on, ends_on) select " + sq(b[0]) + ", " + sq(b[1]) + ", " + sq(b[2]) + " where not exists (select 1 from public.academic_breaks where starts_on = " + sq(b[1]) + " and ends_on = " + sq(b[2]) + ");");
+      });
+      S.push("");
+    }
+    S.push("commit;", "");
+    S.push("-- What's there now:");
+    S.push("select (select count(*) from public.people) as people, (select count(*) from public.people where is_admin) as admins,");
+    S.push("  (select count(*) from public.teams where season_id = " + season + ") as teams,");
+    S.push("  (select count(*) from public.discipleships d join public.teams t on t.id = d.team_id where t.season_id = " + season + " and d.kind = 'resource') as core_group_leaders,");
+    S.push("  (select count(*) from public.staff) as staff;");
+    $("sql").value = S.join("\n");
+    $("summary").innerHTML = '<p class="' + (warn ? "warn" : "ok") + '">' + Object.keys(people).length + " people, " + teamOrder.length + " teams, " +
+      cgls.length + " Core Group Leaders, " + staff.length + " staff, " + breaks.length + " breaks" + (warn ? " — " + warn + " thing" + (warn === 1 ? "" : "s") + " to check:" : " — looks good.") + "</p>";
+    $("out").scrollIntoView({ behavior: "smooth" });
+  });
+  $("copy").addEventListener("click", function () {
+    var t = $("sql"); t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function () { $("copy").textContent = "Copied"; }, function () { document.execCommand("copy"); $("copy").textContent = "Copied"; });
+    setTimeout(function () { $("copy").textContent = "Copy SQL"; }, 1600);
+  });
+  $("dl").addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([$("sql").value], { type: "text/plain" }));
+    a.download = "trellis-starter.sql"; document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+</body>
+</html>

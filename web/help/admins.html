@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}</style>
+<title>Trellis for Admins</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one phone-width reading column; each topic is a short section with its screenshot beside the steps on wide screens, stacked on phones. Colors follow Trellis itself. */
+  :root {
+    --bg: #F2EFE6; --card: #FBFAF5; --sunken: #E7E2D3; --ink: #23291F; --soft: #55594C; --line: #D9D2BE;
+    --vine: #3C5B3E; --vine-tint: #E3E9DE; --gold: #B9862F; --gold-tint: #F3E6C9; --alert: #9C4433;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #1B1F18; --card: #242920; --sunken: #15180F; --ink: #EDE9DC; --soft: #A7AC98; --line: #3A4033;
+    --vine: #7FA579; --vine-tint: #263424; --gold: #D9AC5C; --gold-tint: #332A17; --alert: #D98D7C; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #1B1F18; --card: #242920; --sunken: #15180F; --ink: #EDE9DC; --soft: #A7AC98; --line: #3A4033;
+    --vine: #7FA579; --vine-tint: #263424; --gold: #D9AC5C; --gold-tint: #332A17; --alert: #D98D7C; color-scheme: dark; }
+
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 880px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.1; }
+  h2 { font-size: 23px; line-height: 1.2; }
+  p { margin: 0; }
+  a { color: var(--vine); }
+  b, strong { font-weight: 600; }
+
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--soft); font-size: 14px; }
+  .brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+  .lede { font-size: 18px; color: var(--soft); max-width: 60ch; margin-top: 12px; }
+  .site { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+  .site code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; color: var(--vine); font-weight: 600; word-break: break-all; }
+
+  nav.toc { margin: 26px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a { text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+  nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--vine); color: var(--vine); outline: none; }
+
+  section { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px 36px; align-items: start; padding-block: 34px; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; }
+  section.wide { grid-template-columns: minmax(0, 1fr); }
+  .text { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 62ch; }
+  .text ul, .text ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+  .shots { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .wide .shots { flex-direction: row; flex-wrap: wrap; }
+  .wide .shots figure { flex: 1 1 260px; max-width: 320px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  figcaption { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  .btn { display: inline-block; font-size: 14px; font-weight: 500; border: 1px solid var(--line); background: var(--card); border-radius: 7px; padding: 1px 8px; white-space: nowrap; }
+  .tip { background: var(--vine-tint); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+  .note { background: var(--gold-tint); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+  .flag { color: var(--alert); font-weight: 600; white-space: nowrap; }
+  .who { font-size: 14px; color: var(--soft); }
+  footer { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 8px; color: var(--soft); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+  code.sql { display: block; white-space: pre; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--sunken); border-radius: 8px; padding: 10px 12px; }
+
+  @media (max-width: 700px) {
+    section { grid-template-columns: minmax(0, 1fr); }
+    .shots figure { max-width: 360px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  html { scroll-behavior: smooth; }
+  .back { display: inline-block; margin-bottom: 14px; font-size: 14px; color: var(--vine); text-decoration: none; font-weight: 500; }
+  .back:hover, .back:focus-visible { text-decoration: underline; }
+</style>
+
+</head>
+<body>
+<div class="page">
+  <a class="back" href="./">← All Trellis guides</a>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 38V6" stroke="var(--vine)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 12C20 12 12 10 10 4" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 20C20 20 28 18 30 12" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 28C20 28 12 26 10 20" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="10" cy="4" r="2.6" fill="var(--gold)"/><circle cx="30" cy="12" r="2.6" fill="var(--gold)"/>
+        <circle cx="10" cy="20" r="2.6" fill="var(--gold)"/><circle cx="20" cy="38" r="2.6" fill="var(--vine)"/>
+      </svg>
+      Admins
+    </div>
+    <h1>Using Trellis as an Admin</h1>
+    <p class="lede">Admins see and can change everything in Trellis, including every private note. Only admins create or remove teams, report Spiritual Milestones, run the syncs and imports, and give people sign-in access.</p>
+    <div class="site">Open Trellis at your ministry’s Trellis address</div>
+    <nav class="toc" aria-label="Topics">
+      <a href="#sign-in">Sign in</a><a href="#front">Front page numbers</a><a href="#teams">Teams</a><a href="#dashboard">Dashboard</a><a href="#milestones">Spiritual Milestones</a><a href="#staff">Staff Development</a><a href="#sync">Planning Center and imports</a><a href="#supabase">Jobs done in Supabase</a>
+    </nav>
+    <p class="who">Screenshots use made-up names. Yours will show your own people and teams.</p>
+  </header>
+
+  <section id="sign-in">
+    <div class="text">
+      <h2>Sign in</h2>
+      <ol>
+        <li>Go to your ministry’s Trellis address.</li>
+        <li>Type your <b>email address</b> and tap <span class="btn">Email me a code</span>.</li>
+        <li>Check your email for a message from <b>Trellis</b> with a 6-digit code. It can take a minute to arrive.</li>
+        <li>Type the code into Trellis and tap <span class="btn">Sign in</span>.</li>
+      </ol>
+      <p class="tip">A code works for one hour. If it doesn’t arrive, check your junk folder or tap <b>Send a new code</b>. Only the newest code works.</p>
+      <p class="tip">On your phone, use <b>Add to Home Screen</b> in your browser’s share menu so Trellis opens like an app. You stay signed in on that device.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/01-sign-in.png" alt="The Sign in to Trellis screen, with an email box and an Email me a code button." width="780" height="1040" loading="lazy"><figcaption>Type your email.</figcaption></figure>
+      <figure><img src="img/02-code.png" alt="The Check your email screen, with a code typed into the box and a Sign in button." width="780" height="1200" loading="lazy"><figcaption>Type the code from your email.</figcaption></figure>
+    </div>
+  </section>
+  <section id="front">
+    <div class="text">
+      <h2>The front page</h2>
+      <p>Admins land on the front page: eight numbers across every team, 8-week trend charts, and a card per Resource Team. Tap a team’s card to open it.</p>
+      <p>Every number has a <b>▾</b>. Tap it to open the list behind it, and tap a name in a list to open that person’s discipleship page.</p>
+      <ul>
+        <li><b>Conversion rate:</b> of every Planning Center profile created since Spring Commencement (May 10, 2026), the share who have been marked present at a Core Group Bible study. The list shows each of them, the day their profile was made, their first Bible study, and the days in between. Tap <b>Name</b> or <b>Days</b> at the top of the list to sort by it; tap again to reverse.</li>
+        <li><b>Retention rate:</b> of those same new profiles, the share at a Core Group Bible study at least once in the last 30 days. The list shows each of them, their Core Group, how often they came and when they were last there. Tap <b>Name</b> or <b>Last there</b> to sort by it; tap again to reverse.</li>
+        <li><b>Core group leaders</b>, each with who disciples them.</li>
+        <li><b>Unique students being met with</b> and <b>students being fought for</b>, each with their Core Group Leader.</li>
+        <li><b>Discipleship meetings with leaders</b> last week: which Resource Team Leader met with which Core Group Leader, the topic and the date.</li>
+        <li><b>Discipleship meetings between Core Group Leaders and students</b> last week: who met with whom and when. Meetings a weekly report records show “weekly report” instead of a date.</li>
+        <li><b>Students at Core Group Bible studies</b> last week, each person counted once with visitors noted. Switch the list between <span class="btn">By group</span>, <span class="btn">By gender</span> and <span class="btn">By night</span> to see how many came to each.</li>
+      </ul>
+      <p class="note">Both rates divide by every new profile in Planning Center, not only students, so anyone added for another reason (a parent, a guest speaker) counts in the total.</p>
+      <p class="tip">The weekly numbers cover the last full week outside a break, Sunday to Saturday. Attendance comes from Planning Center each night, and gender from each Core Group’s Guys or Girls tag there.</p>
+      <p>The buttons at the top switch to <span class="btn">Staff</span>, <span class="btn">Comments &amp; Headlines</span> and <span class="btn">Dashboard</span>. The search bar finds anyone by name.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/a-front.png" alt="The admin front page with eight numbers: conversion rate, retention rate, core group leaders, students being met with, students being fought for, meetings with leaders, meetings with students, and students at Bible studies." width="780" height="1688" loading="lazy"></figure>
+      <figure><img src="img/a-lead.png" alt="The list of last week’s discipleship meetings with leaders: each Core Group Leader, who they met with, the topic and the date." width="732" height="904" loading="lazy"><figcaption>Who met with whom, and when.</figcaption></figure>
+      <figure><img src="img/a-cga-night.png" alt="Core group Bible study attendance sorted by night, with each night’s total and each group’s count, and each group marked Guys or Girls." width="732" height="1260" loading="lazy"><figcaption>Bible study attendance, by night.</figcaption></figure>
+    </div>
+  </section>
+  <section id="teams">
+    <div class="text">
+      <h2>Teams</h2>
+      <ul>
+        <li><b>Add a team:</b> tap <span class="btn">Edit</span>, then on the front page type the team’s name in <b>Add a new Resource Team</b> and tap <span class="btn">Add resource team</span>. Open it and add its leaders and Core Group Leaders.</li>
+        <li><b>Remove a team:</b> open it with <b>Edit</b> on and tap <b>Remove team</b> beside its colours.</li>
+        <li><b>Work inside any team</b> the same way its Resource Team Leaders do: fill in or fix weekly reports, change the roster and pairings, and read every private note.</li>
+        <li><b>Core Member profiles:</b> admins can open every profile and, with <b>Edit</b> on, change them.</li>
+      </ul>
+      <p class="tip">For the weekly report, roster and pairings, see <a href="resource-team-leaders.html">Trellis for Resource Team Leaders</a>.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/a-teams.png" alt="Team cards on the front page, each with its leaders and counts." width="732" height="856" loading="lazy"></figure>
+      <figure><img src="img/a-add-team.png" alt="The Add a new Resource Team box with the Add resource team button." width="732" height="244" loading="lazy"><figcaption>With Edit on.</figcaption></figure>
+      <figure><img src="img/a-remove-team.png" alt="A team page with Edit on: the colour choices and the Remove team button." width="732" height="148" loading="lazy"><figcaption>Remove team, with Edit on.</figcaption></figure>
+    </div>
+  </section>
+  <section id="dashboard">
+    <div class="text">
+      <h2>Dashboard</h2>
+      <p>Tap <span class="btn">Dashboard</span> for every Core Group Leader over the last 8 weeks.</p>
+      <ul>
+        <li><b>Needs attention:</b> Core Group members no one is meeting with, members drifting from their group, and leaders who missed two or more weeks of reports. Tap a card to see who.</li>
+        <li><b>Tiles and charts:</b> reports in (with how many were late), meetings per leader, students discipled, people fought for, time with Jesus and ratings.</li>
+        <li><b>Each leader, week by week</b>, and visitor counts further down.</li>
+      </ul>
+      <p><b>Comments &amp; Headlines</b> gathers report notes, prayer requests and low-rating comments from every team.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/a-dashboard.png" alt="The Dashboard with Needs attention cards and tiles." width="780" height="1688" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="milestones">
+    <div class="text">
+      <h2>Spiritual Milestones</h2>
+      <p>At the bottom of the Dashboard, <b>Spiritual Milestones</b> counts salvations, water baptisms, Spirit baptisms and healings this school year. Everyone sees the list; only admins report them.</p>
+      <ol>
+        <li>Tap <span class="btn">+ Report a milestone</span>.</li>
+        <li>Enter the date, start typing the person’s name and <b>pick them from Planning Center</b>, choose what took place, and name the event.</li>
+        <li>Add notes if you like, and tap <span class="btn">Save</span>.</li>
+      </ol>
+      <p class="tip">Picking the person from Planning Center updates their profile there too: baptisms are ticked on the Spiritual Milestones tab, and salvations and healings get a dated note. Each record shows whether that worked, with <b>Retry</b> if it didn’t.</p>
+      <p>To change or remove a record, turn on <b>Edit</b> first. Removing one also undoes its Planning Center change.</p>
+    </div>
+    <div class="shots">
+    </div>
+  </section>
+  <section id="staff">
+    <div class="text">
+      <h2>Settings</h2>
+      <p>Admins have a <span class="btn">Settings</span> button: your ministry’s name and colours, your words for things (say, “Small Group” instead of “Core Group”), which features, report questions, dashboard numbers and stats show, the Core Competencies, and the Planning Center names the sync reads. Changes apply to everyone. <b>Export &amp; import</b> shares a setup with another ministry.</p>
+    </div>
+  </section>
+  <section id="staff-dev">
+    <div class="text">
+      <h2>Staff Development</h2>
+      <p>Tap <span class="btn">Staff</span>. Admins see <b>Staff reports</b>: numbers from every staff member’s Weekly Staff Report for one week or the whole school year. Tap a number for each person’s answer.</p>
+      <p>Below are buttons for every staff profile: reports, discipleship, goals and Rocks, and assessments. Admins set each person’s status (for example Career, Associate, Intern).</p>
+      <p>Below the profile buttons, <b>Staff Team Map</b> opens everyone’s StrengthsFinder, Working Genius, APEST and Enneagram side by side. Spotlight a person or trait, compare two people, or build a team to see which Working Geniuses are missing.</p>
+      <p>In <b>Build a team</b>, tap <span class="btn">✎ Edit</span> beside the quick picks to set them up: add one per function on the Accountability Chart and tick who is in it, and choose the Visionary and the Integrator. Tap <span class="btn">Save</span> on each, then <span class="btn">Done</span>. Everyone on staff sees the buttons; only admins change them.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/a-staff.png" alt="Staff Development for admins with staff report tiles for the week." width="780" height="1688" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="sync">
+    <div class="text">
+      <h2>Planning Center</h2>
+      <p>The box is on the front page with <b>Edit</b> on.</p>
+      <p><b>Planning Center</b> syncs every night: Core Group rosters, attendance, visitor counts and Workflow cards. The box shows when it last ran and what it brought in. Tap <span class="btn">Sync now</span> if you can’t wait, for example after adding a Core Group in Planning Center.</p>
+      <p class="tip">Settings → Planning Center names the group types, groups, events and workflows the sync reads.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/a-pco.png" alt="The Planning Center box with when it last synced and the Sync now button." width="732" height="352" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="supabase" class="wide">
+    <div class="text">
+      <h2>Jobs done in Supabase</h2>
+      <p>A few admin jobs have no button yet. Run them in the Supabase SQL editor for your Trellis project (more in <code>supabase/setup/useful_queries.sql</code>), with the real names swapped in.</p>
+      <p><b>Give someone sign-in access.</b> Their first sign-in links them to the person with that email. Core Group Leaders sign in with their Planning Center email and don’t need this.</p>
+      <code class="sql">update public.people set email = 'name@example.com' where full_name = 'Full Name';</code>
+      <p><b>Make someone a discipler for one Core Group Leader.</b></p>
+      <code class="sql">insert into public.cgl_disciplers (discipleship_id, person_id)
+select d.id, h.id from public.discipleships d join public.people c on c.id = d.disciple_id, public.people h
+where d.kind = 'resource' and c.full_name = 'CGL Name' and h.full_name = 'Discipler Name';</code>
+      <p><b>Link a Core Group Leader to Planning Center</b> when their name is different there. The id is the number in their Planning Center profile’s web address.</p>
+      <code class="sql">update public.people set pco_person_id = '&lt;Planning Center id&gt;' where full_name = 'Full Name';</code>
+      <p class="note">Before a big import or SQL by hand, run <b>Actions → Database backup → Run workflow</b> in GitHub for a fresh backup.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Something looks wrong?</b> Tap <b>Report an issue</b> at the bottom of any Trellis page.</p>
+  </footer>
+</div>
+</body>
+</html>

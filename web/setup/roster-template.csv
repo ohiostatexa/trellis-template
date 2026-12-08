@@ -1,0 +1,10 @@
+role,full_name,email,team,discipled_by,co_leader,staff_status
+admin,Jordan Avery,javery@example.org,,,,
+staff,Jordan Avery,javery@example.org,,,,Career
+staff,Casey Morgan,cmorgan@example.org,,Jordan Avery,,Associate
+rtl,Casey Morgan,cmorgan@example.org,Casey's Resource Team,,,
+rtl,Riley Chen,riley.chen@example.org,Riley's Resource Team,,,
+cgl,Sam Patel,sam.patel@example.org,Casey's Resource Team,Casey Morgan,Noah Brooks,
+cgl,Noah Brooks,noah.brooks@example.org,Casey's Resource Team,Casey Morgan,Sam Patel,
+cgl,Ava Martinez,,Riley's Resource Team,Riley Chen,,
+cgl,Mia Johnson,,Riley's Resource Team,Riley Chen,,

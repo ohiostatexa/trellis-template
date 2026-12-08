@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}</style>
+<title>Trellis for Disciplers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one phone-width reading column; each topic is a short section with its screenshot beside the steps on wide screens, stacked on phones. Colors follow Trellis itself. */
+  :root {
+    --bg: #F2EFE6; --card: #FBFAF5; --sunken: #E7E2D3; --ink: #23291F; --soft: #55594C; --line: #D9D2BE;
+    --vine: #3C5B3E; --vine-tint: #E3E9DE; --gold: #B9862F; --gold-tint: #F3E6C9; --alert: #9C4433;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #1B1F18; --card: #242920; --sunken: #15180F; --ink: #EDE9DC; --soft: #A7AC98; --line: #3A4033;
+    --vine: #7FA579; --vine-tint: #263424; --gold: #D9AC5C; --gold-tint: #332A17; --alert: #D98D7C; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #1B1F18; --card: #242920; --sunken: #15180F; --ink: #EDE9DC; --soft: #A7AC98; --line: #3A4033;
+    --vine: #7FA579; --vine-tint: #263424; --gold: #D9AC5C; --gold-tint: #332A17; --alert: #D98D7C; color-scheme: dark; }
+
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 880px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.1; }
+  h2 { font-size: 23px; line-height: 1.2; }
+  p { margin: 0; }
+  a { color: var(--vine); }
+  b, strong { font-weight: 600; }
+
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--soft); font-size: 14px; }
+  .brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+  .lede { font-size: 18px; color: var(--soft); max-width: 60ch; margin-top: 12px; }
+  .site { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+  .site code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; color: var(--vine); font-weight: 600; word-break: break-all; }
+
+  nav.toc { margin: 26px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a { text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+  nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--vine); color: var(--vine); outline: none; }
+
+  section { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px 36px; align-items: start; padding-block: 34px; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; }
+  section.wide { grid-template-columns: minmax(0, 1fr); }
+  .text { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 62ch; }
+  .text ul, .text ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+  .shots { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .wide .shots { flex-direction: row; flex-wrap: wrap; }
+  .wide .shots figure { flex: 1 1 260px; max-width: 320px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  figcaption { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  .btn { display: inline-block; font-size: 14px; font-weight: 500; border: 1px solid var(--line); background: var(--card); border-radius: 7px; padding: 1px 8px; white-space: nowrap; }
+  .tip { background: var(--vine-tint); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+  .note { background: var(--gold-tint); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+  .flag { color: var(--alert); font-weight: 600; white-space: nowrap; }
+  .who { font-size: 14px; color: var(--soft); }
+  footer { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 8px; color: var(--soft); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+  code.sql { display: block; white-space: pre; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--sunken); border-radius: 8px; padding: 10px 12px; }
+
+  @media (max-width: 700px) {
+    section { grid-template-columns: minmax(0, 1fr); }
+    .shots figure { max-width: 360px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  html { scroll-behavior: smooth; }
+  .back { display: inline-block; margin-bottom: 14px; font-size: 14px; color: var(--vine); text-decoration: none; font-weight: 500; }
+  .back:hover, .back:focus-visible { text-decoration: underline; }
+</style>
+
+</head>
+<body>
+<div class="page">
+  <a class="back" href="./">← All Trellis guides</a>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 38V6" stroke="var(--vine)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 12C20 12 12 10 10 4" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 20C20 20 28 18 30 12" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 28C20 28 12 26 10 20" stroke="var(--vine)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="10" cy="4" r="2.6" fill="var(--gold)"/><circle cx="30" cy="12" r="2.6" fill="var(--gold)"/>
+        <circle cx="10" cy="20" r="2.6" fill="var(--gold)"/><circle cx="20" cy="38" r="2.6" fill="var(--vine)"/>
+      </svg>
+      Disciplers
+    </div>
+    <h1>Using Trellis as a Discipler</h1>
+    <p class="lede">As a discipler, you fill in a short weekly report on the one Core Group Leader you disciple, and see how they and the people they disciple are doing. It takes about two minutes a week.</p>
+    <div class="site">Open Trellis at your ministry’s Trellis address</div>
+    <nav class="toc" aria-label="Topics">
+      <a href="#sign-in">Sign in</a><a href="#your-page">Your page</a><a href="#report">Weekly report</a><a href="#met-with">Who they met with</a><a href="#workflows">Workflows and rating</a><a href="#how-doing">How they’re doing</a><a href="#profiles">Core Member profiles</a><a href="#competencies">Core Competencies</a><a href="#can-change">What you can change</a>
+    </nav>
+    <p class="who">Screenshots use made-up names. Yours will show your own people and teams.</p>
+  </header>
+
+  <section id="sign-in">
+    <div class="text">
+      <h2>Sign in</h2>
+      <ol>
+        <li>Go to your ministry’s Trellis address.</li>
+        <li>Type the <b>email address an admin set up for you</b> and tap <span class="btn">Email me a code</span>.</li>
+        <li>Check your email for a message from <b>Trellis</b> with a 6-digit code. It can take a minute to arrive.</li>
+        <li>Type the code into Trellis and tap <span class="btn">Sign in</span>.</li>
+      </ol>
+      <p class="tip">A code works for one hour. If it doesn’t arrive, check your junk folder or tap <b>Send a new code</b>. Only the newest code works.</p>
+      <p class="note">If Trellis says you don’t have access yet, ask a Trellis admin to add your email and make you a discipler.</p>
+      <p class="tip">On your phone, use <b>Add to Home Screen</b> in your browser’s share menu so Trellis opens like an app. You stay signed in on that device.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/01-sign-in.png" alt="The Sign in to Trellis screen, with an email box and an Email me a code button." width="780" height="1040" loading="lazy"><figcaption>Type your email.</figcaption></figure>
+      <figure><img src="img/02-code.png" alt="The Check your email screen, with a code typed into the box and a Sign in button." width="780" height="1200" loading="lazy"><figcaption>Type the code from your email.</figcaption></figure>
+    </div>
+  </section>
+  <section id="your-page">
+    <div class="text">
+      <h2>Your page</h2>
+      <p>Trellis opens straight to the Core Group Leader (CGL) you disciple, already selected. There’s nothing to pick.</p>
+      <ul>
+        <li><b>Top:</b> the Resource Team’s name and its Core Group pairings (who co-leads with whom). Tap <span class="btn">Core Group ▾</span> beside your CGL’s pairing for their Core Group’s Bible study attendance from Planning Center.</li>
+        <li><b>Your CGL</b>, under the Resource Team Leader who disciples them. You see only your CGL, not the rest of the team.</li>
+        <li><b>Their record:</b> people they disciple, people they’re fighting for, meetings together and Core Competencies covered (out of 19).</li>
+        <li><b>The weekly report</b>, then their numbers for the last 8 weeks.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure><img src="img/d-top.png" alt="The page a discipler lands on: the Resource Team, its pairings, the CGL they disciple and the top of the weekly report." width="780" height="1688" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="lists">
+    <div class="text">
+      <h2>Keep your CGL’s lists up to date</h2>
+      <p>You can change the people your CGL disciples and is fighting for, the same way their Resource Team Leader can:</p>
+      <ol>
+        <li>Tap <span class="btn">Edit</span> at the top. It turns gold.</li>
+        <li>In the weekly report, type a name in the <b>Add a name…</b> box under “Who did … meet with” or “People … is fighting for”. Pick them from Planning Center, or add the name as typed.</li>
+        <li>Tap <b>×</b> beside a name to take someone off, or fix a misspelled name in its box.</li>
+        <li>Tap <span class="btn">Done editing</span>.</li>
+      </ol>
+      <p class="note">The rest of the team (other CGLs, pairings, the team’s name) stays with its Resource Team Leaders.</p>
+    </div>
+  </section>
+  <section id="report">
+    <div class="text">
+      <h2>Fill in the weekly report</h2>
+      <p>Do this once a week. Every answer saves the moment you tap it. There is no Submit button.</p>
+      <ol>
+        <li><b>Pick the week.</b> It starts on this week. Weeks with a ✓ are done, and you can go back 8 weeks.</li>
+        <li><b>Did you meet with them this week?</b> Tap Yes or No. After Yes, pick the Core Competency you covered (it’s checked off for them) or type what you talked about. That’s what the discipleship log shows for the meeting.</li>
+        <li><b>Times they spent time with Jesus</b> in the last 7 days. Tap 0–7.</li>
+        <li><b>Did they attend church this past Sunday?</b> Yes or No. It adds up in the <b>At church</b> tile under Weekly Statistics.</li>
+      </ol>
+      <p>When every question is answered, the top shows <b>✓ Report complete</b>.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/d-report-top.png" alt="The top of the weekly report: the week box, Report complete, and the first two questions answered." width="572" height="742" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="met-with">
+    <div class="text">
+      <h2>Who they met with</h2>
+      <p>Tick each person your CGL met with for discipleship this week. A <b>Details</b> box opens beside each one for a short note.</p>
+      <p class="tip">Tap <span class="btn">↻ Sync from …’s log</span> to tick everyone your CGL logged a meeting with in the last 7 days, so you don’t have to ask.</p>
+      <p><b>Profile</b> opens that person’s discipleship profile. Tap a ticked box again to untick it.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/d-who-met.png" alt="Who did Lena meet with: two people ticked with Details boxes, and the Sync from log button." width="572" height="624" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="workflows">
+    <div class="text">
+      <h2>Workflows, rating and notes</h2>
+      <ol start="4">
+        <li><b>Workflows:</b> tick any of your CGL’s New Contact or Inactive Members cards they moved forward this week. A date in green means the card changed in this report’s week.</li>
+        <li><b>Rating</b> of the most recent leaders’ meeting: 1–10, or Did not attend. At 7 or below, a box asks why.</li>
+        <li><b>Anything else the leadership team should know?</b> Optional.</li>
+      </ol>
+      <p class="note">Only you, admins and your CGL’s Resource Team Leaders can read the rating note and the “anything else” note.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/d-workflows.png" alt="Workflow cards with checkboxes, the name of each person, their step and the date the card last changed." width="572" height="600" loading="lazy"></figure>
+      <figure><img src="img/d-rating.png" alt="The rating buttons from 1 to 10 with Did not attend, and the Anything else box." width="572" height="716" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="how-doing">
+    <div class="text">
+      <h2>See how your CGL is doing</h2>
+      <p>Below the report, tap <b>Weekly Statistics ▸</b> to open a summary of the last 8 weeks: their pattern, average meetings per week (the goal is 2), time with Jesus, and more. Tap any tile to see the weeks behind it.</p>
+      <p>The <b>Leader meetings</b> tile adds up their attendance in Planning Center at their Resource Team Meetings and at all-leader meetings.</p>
+      <p>Tap <span class="btn">Core Member profiles ▾</span> to list the people your CGL disciples, with meetings, competencies and when they last met.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/d-profiles.png" alt="The Weekly Statistics tiles and the Core Member profiles list." width="564" height="2110" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="profiles">
+    <div class="text">
+      <h2>Core Member profiles</h2>
+      <p>Tap a name to open that person’s profile: your CGL’s meeting log with them, their Core Competencies, and prayer requests and praise reports.</p>
+      <p>Profiles are view only for you. Your CGL keeps them up to date. Tap <b>← Back to the weekly report</b> to return.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/d-profile.png" alt="A Core Member profile with meetings, competencies, the meeting log and a prayer request, marked view only." width="780" height="1688" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="competencies">
+    <div class="text">
+      <h2>Core Competencies</h2>
+      <p>At the bottom of your CGL’s record, open <b>Core Competencies</b> to see all 19 topics with links to the materials. Tick a topic when you cover it with your CGL; the date is saved with it.</p>
+      <p><b>Discipleship meeting log</b>, just below, lists your meetings with your CGL, newest first.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="img/d-competencies.png" alt="The Core Competencies checklist grouped into Foundations, Growth and Sending, with links and dates." width="640" height="1682" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="can-change" class="wide">
+    <div class="text">
+      <h2>What you can and can’t change</h2>
+      <ul>
+        <li><b>You can</b> fill in and change the weekly report for any of the last 8 weeks, tick and untick boxes, tick competencies, and write the private note.</li>
+        <li><b>Ask the Resource Team Leader</b> to add, rename or remove people on your CGL’s lists, or to change anything about the team.</li>
+        <li><b>Ask a Trellis admin</b> for sign-in help or to disciple a different CGL.</li>
+      </ul>
+    </div>
+    <div class="shots"></div>
+  </section>
+
+  <footer>
+    <p><b>Questions or something looks wrong?</b> Ask your CGL’s Resource Team Leader, or tap <b>Report an issue</b> at the bottom of any Trellis page.</p>
+  </footer>
+</div>
+</body>
+</html>

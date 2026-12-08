@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Planning Center: a personal access token">
+<rect width="960" height="560" rx="14" fill="#F2EFE6"/>
+<rect x="20" y="16" width="920" height="496" rx="10" fill="#FFFFFF" stroke="#D9D2BE"/>
+<rect x="20" y="16" width="920" height="38" rx="10" fill="#ECE7D8"/><rect x="20" y="44" width="920" height="10" fill="#ECE7D8"/>
+<circle cx="42" cy="35" r="5.5" fill="#E0C9C0"/>
+<circle cx="60" cy="35" r="5.5" fill="#E6DAB8"/>
+<circle cx="78" cy="35" r="5.5" fill="#C9D6C3"/>
+<rect x="110" y="24" width="700" height="22" rx="11" fill="#FFFFFF" stroke="#D9D2BE"/>
+<text x="124" y="40" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6B6F62" font-weight="400" text-anchor="start">api.planningcenteronline.com/personal_access_tokens</text>
+<text x="40" y="96" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#23291F" font-weight="700" text-anchor="start">Personal Access Tokens</text>
+<text x="40" y="126" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#6B6F62" font-weight="400" text-anchor="start">Sign in as someone with Groups access and People Editor (or Manager) access: the token can do what they can.</text>
+<rect x="40" y="150" width="120.39999999999999" height="34" rx="8" fill="#3C5B3E" stroke="#3C5B3E"/>
+<text x="100.19999999999999" y="172" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">Create token</text>
+<text x="40" y="204" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6B6F62" font-weight="600" text-anchor="start">Description</text>
+<rect x="40" y="211" width="520" height="32" rx="7" fill="#fff" stroke="#D9D2BE"/>
+<text x="52" y="232" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#23291F" font-weight="400" text-anchor="start">Trellis sync</text>
+<rect x="40" y="258" width="71.19999999999999" height="34" rx="8" fill="#3C5B3E" stroke="#3C5B3E"/>
+<text x="75.6" y="280" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">Submit</text>
+<text x="40" y="312" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6B6F62" font-weight="600" text-anchor="start">Application ID  →  PCO_APP_ID</text>
+<rect x="40" y="319" width="520" height="32" rx="7" fill="#fff" stroke="#D9D2BE"/>
+<text x="52" y="340" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#23291F" font-weight="400" text-anchor="start">a1b2c3d4e5f6…</text>
+<text x="40" y="370" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6B6F62" font-weight="600" text-anchor="start">Secret  →  PCO_SECRET (shown once)</text>
+<rect x="40" y="377" width="520" height="32" rx="7" fill="#fff" stroke="#D9D2BE"/>
+<text x="52" y="398" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#23291F" font-weight="400" text-anchor="start">f6e5d4c3b2a1…</text>
+<circle cx="182.39999999999998" cy="167" r="13" fill="#B9862F" stroke="#fff" stroke-width="2"/><text x="182.39999999999998" y="172" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="582" cy="227" r="13" fill="#B9862F" stroke="#fff" stroke-width="2"/><text x="582" y="232" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<circle cx="133.2" cy="275" r="13" fill="#B9862F" stroke="#fff" stroke-width="2"/><text x="133.2" y="280" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<circle cx="582" cy="335" r="13" fill="#B9862F" stroke="#fff" stroke-width="2"/><text x="582" y="340" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<circle cx="582" cy="393" r="13" fill="#B9862F" stroke="#fff" stroke-width="2"/><text x="582" y="398" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="480.0" y="540" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6B6F62" font-weight="400" text-anchor="middle">Illustration: the real screen looks different, but has these labels. Follow the numbers.</text>
+</svg>

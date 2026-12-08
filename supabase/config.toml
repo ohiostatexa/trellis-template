@@ -1,0 +1,10 @@
+# Supabase CLI settings for this project. Only the Edge Function options matter for deploys:
+# both functions check who is calling themselves (a signed-in Trellis user, or the nightly job's
+# token from Vault), so the gateway's JWT check is off. The nightly job sends no JWT.
+project_id = "trellis"
+
+[functions.pco-sync]
+verify_jwt = false
+
+[functions.pco-people]
+verify_jwt = false
